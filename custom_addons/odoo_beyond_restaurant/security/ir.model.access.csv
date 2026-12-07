@@ -1,3 +1,4 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_restaurant_count_manager,restaurant.count.manager,model_obr_restaurant_count,stock.group_stock_manager,1,1,1,1
 access_restaurant_dashboard,restaurant.dashboard,model_obr_restaurant_dashboard,mrp.group_mrp_user,1,1,1,1
+access_restaurant_dashboard_stock_manager,restaurant.dashboard.stock.manager,model_obr_restaurant_dashboard,stock.group_stock_manager,1,0,0,0

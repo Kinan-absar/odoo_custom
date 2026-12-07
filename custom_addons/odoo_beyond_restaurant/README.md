@@ -1,5 +1,5 @@
 # Odoo Beyond – Restaurant & Food Cost
-Version 18.0.1.0.0 | Odoo 18 | LGPL-3
+Version 18.0.2.0.0 | Odoo 18 | LGPL-3
 
 ## What this addon does
 Restaurant is a separate backend app built on standard Odoo records. Recipes are actual
@@ -8,13 +8,13 @@ or accounting engine is introduced. Native kit delivery is responsible for compo
 deduction. Standard MOs are used only for batch production, such as sauces.
 
 Menus: Overview, Recipes & Food Cost, Ingredients & Stock, Kitchen Preparation,
-Consumption Movements, Waste & Scrap, Inventory Variance, Replenishment, Purchasing.
+Stock Control, Consumption Movements, Refund Restocking, Waste & Scrap, Inventory Variance, Replenishment, Purchasing.
 
 ## Install
 Extract the archive into your custom addons path, restart Odoo, update Apps List and
 install "Odoo Beyond - Restaurant & Food Cost". On Odoo.sh commit the addon directory
 to a development branch and install there. Dependencies are mrp, point_of_sale,
-purchase_stock and stock. Restaurant mode in POS is optional; activate it if needed.
+pos_mrp, purchase_stock, stock and web. Restaurant mode in POS is optional; activate it if needed.
 Existing Odoo rights apply. Use an authorized internal user: Manufacturing access for
 recipes and overview, Inventory access for stock, Inventory Manager for recording
 counts/replenishment, Purchase access for purchasing, POS access for sales overview.
@@ -37,8 +37,8 @@ posting are created. These menus are not intended for portal/light users.
    Expected: 0.3 kg chicken and 2 bread outgoing and no separate finished-sandwich
    deduction. Chicken 9.7 kg and bread 48 units. **Do not deploy if this fails.**
 5. Perform a full POS refund in test. Verify component movement behavior and
-   accounting. Physically discarded food must not be returned to usable stock;
-   record scrap or correct the stock movement as appropriate.
+   accounting. A prepared restaurant kit refund must not add ingredients back to usable stock.
+   If the original sale already deducted the ingredients, do not scrap them again.
 6. Create Min/Max rules on ingredients and test replenishment with a vendor.
    Native RFQ timing depends on scheduler and trigger configuration.
 7. Create a normal recipe for Sauce, e.g. yield 2 kg, then click Start Batch
@@ -56,19 +56,20 @@ posting are created. These menus are not intended for portal/light users.
 
 ## Scope & limits
 - Standard kit stock explosion must be verified on the actual Odoo build/config;
-  this addon deliberately does not introduce duplicate POS move hooks.
+  this addon delegates physical moves to native Odoo and filters only restaurant refund lines.
 - Recipe costs are current direct component standard costs, converted to stock
   units; no labor, overhead, discounts, taxes, deep nested kit cost rollup or
   historical cost snapshot. For prepared items use normal batch manufacturing
   and maintain their standard/valued product cost. Use a separate recipe for
   a product variant; conditional ingredient lines are not supported.
 - For extra toppings use separate POS products with their own kit recipes.
-  Dynamic removal/substitution of components, custom modifier UI and automatic
-  adjustment for refunds of already prepared food are not implemented.
+  Dynamic removal/substitution of components and custom modifier UI are not implemented.
+  Restaurant kit POS refunds now default to financial-only; see the release notes.
 - Consumption list includes completed customer-direction stock moves with a
   restaurant kit BOM-line reference, including sales from channels besides POS.
   Return moves may appear separately if the native move retains that reference.
-  It is a move-level audit, not a day-level net consumption or historical food-cost report.
+  Signed quantities yield net consumption per product in its inventory UoM.
+  It is a move-level audit, not a historical food-cost report.
 - Inventory variance is a point-in-time recorded physical-vs-book stock
   difference; not a full period actual-vs-theoretical usage P&L. For locations
   with sublocations count each exact storage location separately.

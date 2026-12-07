@@ -3,7 +3,7 @@ from datetime import datetime, time, timedelta
 import pytz
 
 from odoo import api, fields, models, _
-from odoo.exceptions import ValidationError
+from odoo.exceptions import AccessError, ValidationError
 
 
 class RestaurantDashboard(models.TransientModel):
@@ -71,3 +71,65 @@ class RestaurantDashboard(models.TransientModel):
                     rec.reorder_count = len(rules.filtered(lambda rule: rule.qty_to_order > 0))
             if rec.purchase_access:
                 rec.rfq_count = self.env['purchase.order'].search_count(domain + [('state','in',['draft','sent'])])
+
+    @api.model
+    def get_dashboard(self, date_from=None, date_to=None):
+        if not self.env.user.has_group('mrp.group_mrp_user'):
+            raise AccessError(_('Manufacturing access is required.'))
+        today = fields.Date.context_today(self)
+        start = fields.Date.to_date(date_from) if date_from else today
+        end = fields.Date.to_date(date_to) if date_to else today
+        if start > end:
+            raise ValidationError(_('Start date must not follow end date.'))
+        rec = self.new({'date_from': start, 'date_to': end, 'company_id': self.env.company.id})
+        keys = ('pos_access', 'stock_access', 'purchase_access', 'pos_orders',
+                'net_sales', 'other_currency_orders', 'recipe_count', 'posted_moves',
+                'scrap_count', 'reorder_count', 'rfq_count')
+        result = {key: rec[key] for key in keys}
+        result.update(company=self.env.company.display_name,
+                      currency=self.env.company.currency_id.name,
+                      date_from=fields.Date.to_string(start),
+                      date_to=fields.Date.to_string(end),
+                      reorder_access=self.env.user.has_group('stock.group_stock_manager'))
+        return result
+
+    @api.model
+    def get_ingredient_stock(self, warehouse_id=None):
+        if not self.env.user.has_group('stock.group_stock_manager'):
+            raise AccessError(_('Inventory manager access is required.'))
+        company = self.env.company
+        warehouses = self.env['stock.warehouse'].search([('company_id', '=', company.id)])
+        warehouse = warehouses.filtered(lambda w: w.id == warehouse_id) if warehouse_id else warehouses[:1]
+        result = {'company': company.display_name, 'warehouses': [
+            {'id': w.id, 'name': w.display_name} for w in warehouses],
+            'warehouse_id': warehouse.id or False, 'rows': []}
+        if not warehouse:
+            return result
+        # Restrict recipe lookup to active recipes in the current company.
+        boms = self.env['mrp.bom'].sudo().search([
+            ('company_id', '=', company.id), ('restaurant_recipe', '=', True)])
+        ids = boms.bom_line_ids.product_id.ids
+        products = self.env['product.product'].with_company(company).with_context(
+            location=warehouse.lot_stock_id.id).search([
+                ('id', 'in', ids), ('is_storable', '=', True)], order='name, id')
+        rules = self.env['stock.warehouse.orderpoint'].search([
+            ('company_id', '=', company.id), ('location_id', '=', warehouse.lot_stock_id.id),
+            ('product_id', 'in', products.ids)])
+        by_product = {}
+        for rule in rules:
+            by_product.setdefault(rule.product_id.id, []).append(rule)
+        for p in products:
+            matches = by_product.get(p.id, [])
+            rule = matches[0] if len(matches) == 1 else None
+            result['rows'].append({
+                'id': p.id, 'name': p.display_name, 'uom': p.uom_id.name,
+                'on_hand': p.qty_available, 'incoming': p.incoming_qty,
+                'outgoing': p.outgoing_qty, 'forecast': p.virtual_available,
+                'min': rule.product_min_qty if rule else None,
+                'max': rule.product_max_qty if rule else None,
+                'to_order': rule.qty_to_order if rule else None,
+                'status': ('Multiple rules' if len(matches) > 1 else 'No stock-location rule'
+                           if not rule else 'Replenish' if rule.qty_to_order > 0 else 'Covered'),
+                'route': rule.route_id.display_name if rule else '',
+            })
+        return result

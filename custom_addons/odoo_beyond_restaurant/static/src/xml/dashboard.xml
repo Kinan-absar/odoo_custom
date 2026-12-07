@@ -1,0 +1,55 @@
+<templates xml:space="preserve">
+    <t t-name="odoo_beyond_restaurant.Dashboard">
+        <div class="o_obr_dashboard p-4 h-100 overflow-auto" t-if="state.data">
+            <h1>Restaurant Overview</h1>
+            <p class="text-muted" t-esc="state.data.company"/>
+            <div class="d-flex flex-wrap gap-3 align-items-end mb-4">
+                <label>From<input type="date" class="form-control" t-model="state.from"/></label>
+                <label>To<input type="date" class="form-control" t-model="state.to"/></label>
+                <button class="btn btn-primary" t-on-click="refresh" t-att-disabled="state.busy">Refresh</button>
+            </div>
+            <div class="row g-3" t-if="state.data.pos_access">
+                <div class="col-md-4"><div class="card p-3"><span>Net POS Sales (excl. tax)</span><h2><t t-esc="format(state.data.net_sales)"/> <t t-esc="state.data.currency"/></h2></div></div>
+                <div class="col-md-4"><div class="card p-3"><span>Paid orders and refunds</span><h2 t-esc="state.data.pos_orders"/></div></div>
+                <div class="col-md-4"><div class="card p-3"><span>Other currency orders</span><h2 t-esc="state.data.other_currency_orders"/></div></div>
+            </div>
+            <h4 class="mt-4">Operations</h4>
+            <div class="row g-3">
+                <div class="col-md-4"><div class="card p-3"><span>Active recipes (current)</span><h2 t-esc="state.data.recipe_count"/></div></div>
+                <div class="col-md-4" t-if="state.data.stock_access"><div class="card p-3"><span>Posted kit movements</span><h2 t-esc="state.data.posted_moves"/></div></div>
+                <div class="col-md-4" t-if="state.data.stock_access"><div class="card p-3"><span>Scrap records</span><h2 t-esc="state.data.scrap_count"/></div></div>
+                <div class="col-md-4" t-if="state.data.reorder_access"><div class="card p-3"><span>Rules needing replenishment (current)</span><h2 t-esc="state.data.reorder_count"/></div></div>
+                <div class="col-md-4" t-if="state.data.purchase_access"><div class="card p-3"><span>Open RFQs (current)</span><h2 t-esc="state.data.rfq_count"/></div></div>
+            </div>
+            <div class="alert alert-info mt-4">Sales exclude tax and other currencies. Scrap and purchasing counters cover accessible company operations. Current metrics are not limited to the selected dates.</div>
+        </div>
+    </t>
+    <t t-name="odoo_beyond_restaurant.IngredientStock">
+        <div class="o_obr_dashboard p-4 h-100 overflow-auto" t-if="state.data">
+            <h1>Ingredient Stock Control</h1>
+            <p class="text-muted" t-esc="state.data.company"/>
+            <div class="d-flex flex-wrap gap-3 align-items-end mb-3">
+                <label>Warehouse<select class="form-select" t-model="state.warehouse">
+                    <option t-foreach="state.data.warehouses" t-as="w" t-key="w.id" t-att-value="String(w.id)" t-esc="w.name"/>
+                </select></label>
+                <label>Find ingredient<input class="form-control" t-model="state.query" placeholder="Search ingredients"/></label>
+                <button class="btn btn-primary" t-on-click="refresh" t-att-disabled="state.busy">Refresh</button>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead><tr><th>Ingredient</th><th>UoM</th><th>On hand</th><th>Incoming</th><th>Outgoing</th><th>Forecast</th><th>Min</th><th>Max</th><th>To order</th><th>Route</th><th>Status</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="rows" t-as="r" t-key="r.id">
+                            <td><button class="btn btn-link p-0" t-on-click="() => this.openProduct(r.id)" t-esc="r.name"/></td><td t-esc="r.uom"/>
+                            <td t-esc="number(r.on_hand)"/><td t-esc="number(r.incoming)"/><td t-esc="number(r.outgoing)"/><td t-esc="number(r.forecast)"/>
+                            <td t-esc="number(r.min)"/><td t-esc="number(r.max)"/><td t-esc="number(r.to_order)"/><td t-esc="r.route"/>
+                            <td><span t-att-class="r.to_order &gt; 0 ? 'badge text-bg-warning' : 'badge text-bg-secondary'" t-esc="r.status"/></td>
+                        </tr>
+                        <tr t-if="!rows.length"><td colspan="11" class="text-muted">No matching ingredients.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="alert alert-info">Stock includes the warehouse stock location and its children. Minimum, maximum and ordering quantities show rules at the warehouse stock location only. Manage sublocation rules in Replenishment. Select a warehouse and click Refresh.</div>
+        </div>
+    </t>
+</templates>

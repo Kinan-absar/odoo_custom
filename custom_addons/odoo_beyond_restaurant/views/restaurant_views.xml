@@ -141,10 +141,11 @@
             <list create="0" edit="0" delete="0" string="Posted Kit Ingredient Movements">
                 <field name="date"/>
                 <field name="product_id"/>
-                <field name="quantity"/>
-                <field name="product_uom"/>
+                <field name="restaurant_net_qty"/>
+                <field name="restaurant_stock_uom_id"/>
+                <field name="restaurant_direction"/>
                 <field name="location_id"/>
-                <field name="location_dest_id"/>
+                <field name="location_dest_id" string="Destination Location"/>
                 <field name="picking_id"/>
                 <field name="bom_line_id"/>
                 <field name="company_id" groups="base.group_multi_company"/>
@@ -228,7 +229,7 @@
         <field name="res_model">purchase.order</field>
         <field name="view_mode">list,form</field>
     </record>
-    <menuitem id="menu_restaurant" name="Restaurant" sequence="35" web_icon="odoo_beyond_restaurant,static/description/icon.png" groups="mrp.group_mrp_user,stock.group_stock_user,purchase.group_purchase_user"/>
+    <menuitem id="menu_restaurant" name="Restaurant" sequence="35" web_icon="odoo_beyond_restaurant,static/description/icon.png" groups="mrp.group_mrp_user,stock.group_stock_user,purchase.group_purchase_user,point_of_sale.group_pos_manager"/>
     <menuitem id="menu_recipes" parent="menu_restaurant" name="Recipes &amp; Food Cost" action="action_recipes" sequence="10" groups="mrp.group_mrp_user"/>
     <menuitem id="menu_ingredients" parent="menu_restaurant" name="Ingredients &amp; Stock" action="action_ingredients" sequence="20" groups="stock.group_stock_user"/>
     <menuitem id="menu_preparation" parent="menu_restaurant" name="Kitchen Preparation" action="action_preparation" sequence="30" groups="mrp.group_mrp_user"/>
@@ -281,5 +282,35 @@
         <field name="target">current</field>
         <field name="view_id" ref="view_restaurant_dashboard"/>
     </record>
-    <menuitem id="menu_dashboard" parent="menu_restaurant" name="Overview" action="action_dashboard" sequence="5" groups="mrp.group_mrp_user"/>
+    <record id="action_dashboard_client" model="ir.actions.client">
+        <field name="name">Overview</field>
+        <field name="tag">obr_restaurant_dashboard</field>
+    </record>
+    <record id="action_stock_control_client" model="ir.actions.client">
+        <field name="name">Ingredient Stock Control</field>
+        <field name="tag">obr_restaurant_stock</field>
+    </record>
+    <menuitem id="menu_stock_control" parent="menu_restaurant" name="Stock Control" action="action_stock_control_client" sequence="25" groups="stock.group_stock_manager"/>
+    <record id="view_refund_authorization_list" model="ir.ui.view">
+        <field name="name">obr.refund.authorization.list</field>
+        <field name="model">pos.order.line</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" editable="bottom">
+                <field name="order_id" readonly="1"/>
+                <field name="product_id" readonly="1"/>
+                <field name="qty" readonly="1"/>
+                <field name="restaurant_restock_refund"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_refund_authorization" model="ir.actions.act_window">
+        <field name="name">Draft Refund Restocking</field>
+        <field name="res_model">pos.order.line</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_refund_authorization_list"/>
+        <field name="domain">[('qty','&lt;',0),('order_id.state','=','draft')]</field>
+    </record>
+    <menuitem id="menu_refund_authorization" parent="menu_restaurant" name="Refund Restocking" action="action_refund_authorization" sequence="45" groups="point_of_sale.group_pos_manager"/>
+    <menuitem id="menu_dashboard" parent="menu_restaurant" name="Overview" action="action_dashboard_client" sequence="5" groups="mrp.group_mrp_user"/>
 </odoo>
