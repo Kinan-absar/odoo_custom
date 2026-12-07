@@ -1,0 +1,285 @@
+<odoo>
+    <record id="view_recipe_list" model="ir.ui.view">
+        <field name="name">obr.recipe.list</field>
+        <field name="model">mrp.bom</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="Restaurant Recipes" decoration-muted="not active">
+                <field name="product_tmpl_id"/>
+                <field name="product_id" optional="hide"/>
+                <field name="type"/>
+                <field name="product_qty"/>
+                <field name="product_uom_id"/>
+                <field name="restaurant_currency_id" column_invisible="True"/>
+                <field name="restaurant_unit_cost"/>
+                <field name="restaurant_price"/>
+                <field name="restaurant_food_cost"/>
+                <field name="restaurant_margin" optional="show"/>
+                <field name="restaurant_margin_percent" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_recipe_form" model="ir.ui.view">
+        <field name="name">obr.recipe.form</field>
+        <field name="model">mrp.bom</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <form string="Restaurant Recipe">
+                <header>
+                    <button name="action_restaurant_prepare" type="object" string="Start Batch Preparation" class="oe_highlight" invisible="type != 'normal' or not active"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <field name="restaurant_recipe" invisible="1"/>
+                    <field name="restaurant_currency_id" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="product_tmpl_id" string="Menu Item / Prepared Ingredient"/>
+                        <h1><field name="product_tmpl_id" options="{'no_create': True}"/></h1>
+                    </div>
+                    <group>
+                        <group string="Recipe">
+                            <field name="product_id" domain="[('product_tmpl_id','=',product_tmpl_id)]" options="{'no_create': True}"/>
+                            <field name="type" widget="radio"/>
+                            <label for="product_qty" string="Recipe Yield"/>
+                            <div class="o_row">
+                                <field name="product_qty"/>
+                                <field name="product_uom_id" options="{'no_create': True}"/>
+                            </div>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Ingredient Cost (current product costs)">
+                            <field name="restaurant_batch_cost"/>
+                            <field name="restaurant_unit_cost"/>
+                            <field name="restaurant_price"/>
+                            <field name="restaurant_food_cost"/>
+                            <field name="restaurant_margin"/>
+                            <field name="restaurant_margin_percent"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="alert">
+                        Kit: ingredients are consumed through standard stock moves when sold. Manufacture: use a batch order for sauces, dough and other advance preparations. Price is the product list price; taxes, discounts, overhead and labor are not included in recipe costing.
+                    </div>
+                    <notebook>
+                        <page string="Ingredients" name="ingredients">
+                            <field name="bom_line_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="product_id" domain="[('is_storable','=',True)]" options="{'no_create': True}"/>
+                                    <field name="product_qty"/>
+                                    <field name="product_uom_id" options="{'no_create': True}"/>
+                                    <field name="restaurant_currency_id" column_invisible="True"/>
+                                    <field name="restaurant_line_cost" sum="Total Ingredient Cost"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Kitchen Instructions">
+                            <field name="restaurant_instructions" placeholder="Preparation, portioning and storage instructions..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_recipe_search" model="ir.ui.view">
+        <field name="name">obr.recipe.search</field>
+        <field name="model">mrp.bom</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_tmpl_id"/>
+                <field name="product_id"/>
+                <filter name="menu" string="Made to Order" domain="[('type','=','phantom')]"/>
+                <filter name="prep" string="Batch Preparation" domain="[('type','=','normal')]"/>
+                <filter name="archived" string="Archived" domain="[('active','=',False)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_type" string="Recipe Type" context="{'group_by':'type'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by':'company_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_recipes" model="ir.actions.act_window">
+        <field name="name">Recipes &amp; Food Cost</field>
+        <field name="res_model">mrp.bom</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('restaurant_recipe','=',True)]</field>
+        <field name="context">{'default_restaurant_recipe': True, 'default_type': 'phantom'}</field>
+        <field name="search_view_id" ref="view_recipe_search"/>
+    </record>
+    <record id="action_recipes_list" model="ir.actions.act_window.view">
+        <field name="sequence">1</field><field name="view_mode">list</field><field name="view_id" ref="view_recipe_list"/><field name="act_window_id" ref="action_recipes"/>
+    </record>
+    <record id="action_recipes_form" model="ir.actions.act_window.view">
+        <field name="sequence">2</field><field name="view_mode">form</field><field name="view_id" ref="view_recipe_form"/><field name="act_window_id" ref="action_recipes"/>
+    </record>
+    <record id="action_ingredients" model="ir.actions.act_window">
+        <field name="name">Ingredients &amp; Stock</field>
+        <field name="res_model">product.product</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('is_storable','=',True)]</field>
+        <field name="context">{'default_is_storable': True, 'default_purchase_ok': True, 'default_type': 'consu'}</field>
+    </record>
+    <record id="action_preparation" model="ir.actions.act_window">
+        <field name="name">Kitchen Preparation Orders</field>
+        <field name="res_model">mrp.production</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('bom_id.restaurant_recipe','=',True),('bom_id.type','=','normal')]</field>
+    </record>
+    <record id="action_waste" model="ir.actions.act_window">
+        <field name="name">Waste &amp; Scrap</field>
+        <field name="res_model">stock.scrap</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="view_consumption_list" model="ir.ui.view">
+        <field name="name">obr.consumption.list</field>
+        <field name="model">stock.move</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" string="Posted Kit Ingredient Movements">
+                <field name="date"/>
+                <field name="product_id"/>
+                <field name="quantity"/>
+                <field name="product_uom"/>
+                <field name="location_id"/>
+                <field name="location_dest_id"/>
+                <field name="picking_id"/>
+                <field name="bom_line_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_consumption" model="ir.actions.act_window">
+        <field name="name">Posted Kit Ingredient Movements</field>
+        <field name="res_model">stock.move</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_consumption_list"/>
+        <field name="domain">[('state','=','done'),('bom_line_id.bom_id.restaurant_recipe','=',True),('bom_line_id.bom_id.type','=','phantom'),'|',('location_id.usage','=','customer'),('location_dest_id.usage','=','customer')]</field>
+        <field name="context">{'group_by':'product_id'}</field>
+    </record>
+    <record id="view_count_list" model="ir.ui.view">
+        <field name="name">obr.count.list</field>
+        <field name="model">obr.restaurant.count</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="variance_qty &lt; 0" decoration-success="variance_qty &gt; 0">
+                <field name="count_date"/>
+                <field name="product_id"/>
+                <field name="location_id"/>
+                <field name="expected_qty"/>
+                <field name="actual_qty"/>
+                <field name="uom_id"/>
+                <field name="variance_qty"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="variance_value"/>
+                <field name="state" widget="badge"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_count_form" model="ir.ui.view">
+        <field name="name">obr.count.form</field>
+        <field name="model">obr.restaurant.count</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_record" type="object" string="Record Count" class="oe_highlight" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-info" role="alert">Count an exact storage location. Recording captures current theoretical stock and cost without changing inventory. Use standard Physical Inventory to post an approved adjustment.</div>
+                    <group>
+                        <group>
+                            <field name="company_id" readonly="state == 'done'" groups="base.group_multi_company"/>
+                            <field name="product_id" readonly="state == 'done'"/>
+                            <field name="location_id" readonly="state == 'done'"/>
+                            <field name="actual_qty" readonly="state == 'done'"/>
+                            <field name="uom_id"/>
+                        </group>
+                        <group>
+                            <field name="count_date"/>
+                            <field name="expected_qty"/>
+                            <field name="variance_qty"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="unit_cost"/>
+                            <field name="variance_value"/>
+                        </group>
+                    </group>
+                    <field name="notes" readonly="state == 'done'" placeholder="Count reason, observed waste or discrepancy..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_counts" model="ir.actions.act_window">
+        <field name="name">Inventory Variance</field>
+        <field name="res_model">obr.restaurant.count</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_replenishment" model="ir.actions.act_window">
+        <field name="name">Replenishment</field>
+        <field name="res_model">stock.warehouse.orderpoint</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_purchase" model="ir.actions.act_window">
+        <field name="name">Purchase Orders &amp; RFQs</field>
+        <field name="res_model">purchase.order</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_restaurant" name="Restaurant" sequence="35" web_icon="odoo_beyond_restaurant,static/description/icon.png" groups="mrp.group_mrp_user,stock.group_stock_user,purchase.group_purchase_user"/>
+    <menuitem id="menu_recipes" parent="menu_restaurant" name="Recipes &amp; Food Cost" action="action_recipes" sequence="10" groups="mrp.group_mrp_user"/>
+    <menuitem id="menu_ingredients" parent="menu_restaurant" name="Ingredients &amp; Stock" action="action_ingredients" sequence="20" groups="stock.group_stock_user"/>
+    <menuitem id="menu_preparation" parent="menu_restaurant" name="Kitchen Preparation" action="action_preparation" sequence="30" groups="mrp.group_mrp_user"/>
+    <menuitem id="menu_consumption" parent="menu_restaurant" name="Consumption Movements" action="action_consumption" sequence="40" groups="stock.group_stock_user"/>
+    <menuitem id="menu_waste" parent="menu_restaurant" name="Waste &amp; Scrap" action="action_waste" sequence="50" groups="stock.group_stock_user"/>
+    <menuitem id="menu_counts" parent="menu_restaurant" name="Inventory Variance" action="action_counts" sequence="60" groups="stock.group_stock_manager"/>
+    <menuitem id="menu_replenishment" parent="menu_restaurant" name="Replenishment" action="action_replenishment" sequence="70" groups="stock.group_stock_manager"/>
+    <menuitem id="menu_purchase" parent="menu_restaurant" name="Purchasing" action="action_purchase" sequence="80" groups="purchase.group_purchase_user"/>
+    <record id="view_restaurant_dashboard" model="ir.ui.view">
+        <field name="name">obr.restaurant.dashboard.form</field>
+        <field name="model">obr.restaurant.dashboard</field>
+        <field name="arch" type="xml">
+            <form string="Restaurant Overview" delete="0">
+                <sheet>
+                    <h1>Restaurant Overview</h1>
+                    <group>
+                        <field name="company_id"/>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="pos_access" invisible="1"/>
+                        <field name="stock_access" invisible="1"/>
+                        <field name="purchase_access" invisible="1"/>
+                    </group>
+                    <group>
+                        <group string="Sales (selected period)" invisible="not pos_access">
+                            <field name="pos_orders"/>
+                            <field name="net_sales" string="Net POS Sales (company currency)"/>
+                            <field name="other_currency_orders"/>
+                        </group>
+                        <group string="Operations">
+                            <field name="recipe_count" string="Active Recipes (current)"/>
+                            <field name="posted_moves" invisible="not stock_access"/>
+                            <field name="scrap_count" invisible="not stock_access"/>
+                        </group>
+                        <group string="Purchasing (current)">
+                            <field name="reorder_count" groups="stock.group_stock_manager"/>
+                            <field name="rfq_count" invisible="not purchase_access"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="alert">Sales include paid orders and refunds in company currency, excluding tax. Other currencies are counted separately and excluded from the total. Stock and purchasing counters include all accessible company operations, not only restaurant records. For detailed pricing and food cost, open Recipes &amp; Food Cost.</div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_dashboard" model="ir.actions.act_window">
+        <field name="name">Overview</field>
+        <field name="res_model">obr.restaurant.dashboard</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="view_id" ref="view_restaurant_dashboard"/>
+    </record>
+    <menuitem id="menu_dashboard" parent="menu_restaurant" name="Overview" action="action_dashboard" sequence="5" groups="mrp.group_mrp_user"/>
+</odoo>
