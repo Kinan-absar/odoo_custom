@@ -1,3 +1,22 @@
+# VAT-inclusive restaurant workbook – 18.0.2.1.1
+- Menu selling prices and purchased ingredient totals are entered gross, including VAT.
+- VAT defaults to 15%, or select 0 when no VAT is charged; prepared ingredients have no purchase VAT.
+- Imports tax-exclusive selling prices, vendor unit prices and ingredient costing; previews gross and net amounts.
+- Rejects the old net-price workbook to prevent applying VAT removal twice.
+- Checks tax-excluded configuration and flags sales rate/rounding discrepancies without changing taxes.
+- Includes an updated blank workbook. Use the new prefilled workbook for Al Kabir.
+- Parser tests pass; staging validation and POS price check are still required.
+
+# Restaurant data import – 18.0.2.1.0
+- New Restaurant → Import Data wizard for menu, purchased/prepared ingredients,
+  vendor price data, optional pictures and recipe/BoM lines.
+- Includes a blank bilingual workbook; the Al Kabir data workbook is delivered
+  separately (not embedded in the public module).
+- Validation preview, controlled updates, duplicate checks, company scope,
+  unit conversions, dependency order, and atomic import.
+- Existing functionality and historical records are unchanged by the upgrade.
+- Upgrade and test on staging before using the importer on production.
+
 # Hotfix – 18.0.2.0.1
 - Fix the Ingredient Stock Control Owl rendering error (`ctx.String is not a function`).
 - Normalize warehouse option IDs in component JavaScript before rendering the

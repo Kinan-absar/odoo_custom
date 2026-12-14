@@ -79,3 +79,58 @@ posting are created. These menus are not intended for portal/light users.
 - Runtime Odoo installation and POS integration are not verified in the build
   environment. Python syntax and XML/manifest structure are checked locally.
   Automated Odoo tests are supplied but need an Odoo server to run.
+
+
+## Bulk restaurant data import (18.0.2.1.1)
+
+Upgrade the installed addon, then open **Restaurant → Import Data** as an
+inventory manager with appropriate product, purchase, manufacturing and POS
+access. Download the blank workbook or use the prefilled Al Kabir workbook.
+
+1. Keep existing menu items unchanged with **Keep**. Correct the item and
+   choose **Update** to apply edits. **Skip** excludes the row, not archives it.
+   New menu rows can use Update or a blank Action. Existing identifiers are
+   matching keys only. Existing photos are preserved unless a filename is
+   supplied on an Update row with the matching JPG/PNG/WebP in a ZIP.
+2. Enter purchased ingredients once with their purchase quantity, unit, total
+   price including VAT in SAR, and supplier name. Enter 15 or 0 in VAT rate
+   (blank defaults to 15). Enter Make items with their stock unit only. Existing ingredients are matched by exact normalized name in the
+   selected company; ambiguous and archived matches are rejected.
+3. Enter one component per recipe row. Repeat the same output quantity and unit
+   for each component. Use the exact names from the other sheets. Purchased
+   ingredient gross prices are first divided by (1 + VAT rate / 100), then by
+   the quantity in the purchase UoM; grams
+   and millilitres convert to kg/L. Prepared items use normal manufacture BoMs;
+   meals use kit BoMs. The importer does not import example rows.
+4. Select the categories for new raw/prepared items and a default category for
+   any new menu item lacking a category. Existing menu product category paths
+   from the export are inventory categories, not POS categories. Existing POS
+   category assignments remain intact; a new item gets a POS category only
+   when its entered category leaf uniquely matches one.
+5. Validate Workbook. Review errors, counts, suppliers, quote-based unit costs,
+   recipes and warnings. Nothing is written by validation. For existing
+   ingredients, explicitly opt into setting Buy/Make routes or updating inventory
+   costs (the latter can trigger valuation); standard vendor prices are created
+   or updated regardless, while other supplier tiers/dates are not changed.
+   Existing differing restaurant BoMs require the replacement option. Other
+   active/global or complex BoMs must be resolved manually. Unchanged BoMs
+   are left alone.
+6. Import All Validated Data. Revalidation checks file/options and matched
+   records. All writes use the user's access rights and are one Odoo
+   transaction. Correct errors, validate again, and retry if necessary.
+
+No existing product is deleted or archived. The updated workbook accepts the
+customer-facing selling price and supplier batch price INCLUDING VAT. Enter
+15 or 0 (blank defaults to 15); prepared Make rows leave purchase VAT blank.
+The importer stores the net selling price and the net purchase unit prices
+and quote-based ingredient costs. It validates the net-price tax configuration
+on changed menu products and purchased ingredients, warns when supplier VAT
+differs from the product default, and does not modify tax records. Odoo
+Product Price precision can cause a one-halala difference in the final POS
+price; check preview warnings and actual POS prices. Existing Keep menu rows
+remain unchanged. The old net-price workbook headers are rejected to avoid
+double VAT deduction. Opening inventory, reordering min/max, vendor lead
+times, account mapping, historical transactions, and tax settings are outside
+this data import. Test automatic POS consumption, purchase/manufacture
+replenishment and accounting separately after the master data is approved.
+Local tests cover workbook parsing and validation, not live Odoo ORM execution.
