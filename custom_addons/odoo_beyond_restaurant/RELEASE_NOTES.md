@@ -1,3 +1,9 @@
+## 18.0.2.1.2 — Menu photo import
+- Optional Photos Only mode: updates images on existing company-specific products, preserving prices, categories, supplier information, ingredients and recipes.
+- Normal imports also apply a supplied photo to Keep rows; all other menu settings remain unchanged.
+- Shared and cross-company templates cannot be modified by this company-specific import. Missing or duplicate image matches are validated before writes.
+- Test on staging before deployment. The supplied photos are AI-generated illustrations, not approved photographs of actual dishes.
+
 # VAT-inclusive restaurant workbook – 18.0.2.1.1
 - Menu selling prices and purchased ingredient totals are entered gross, including VAT.
 - VAT defaults to 15%, or select 0 when no VAT is charged; prepared ingredients have no purchase VAT.

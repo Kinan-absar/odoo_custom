@@ -20,6 +20,8 @@ class RestaurantImport(models.TransientModel):
     workbook_filename = fields.Char()
     photos = fields.Binary(string='Optional photos (.zip)', attachment=False)
     photos_filename = fields.Char()
+    photos_only = fields.Boolean(string='Photos Only',
+        help='Update only existing menu product images referenced in the workbook; ignore ingredient, recipe, price and category changes.')
     menu_category_id = fields.Many2one('product.category', string='Default category for new menu items')
     raw_category_id = fields.Many2one('product.category', string='Category for new purchased ingredients')
     prepared_category_id = fields.Many2one('product.category', string='Category for new prepared ingredients')
@@ -54,7 +56,7 @@ class RestaurantImport(models.TransientModel):
             h.update(value if isinstance(value, bytes) else value.encode())
         h.update(json.dumps([self.company_id.id, self.menu_category_id.id, self.raw_category_id.id,
                              self.prepared_category_id.id, self.configure_existing_ingredients, self.update_ingredient_costs,
-                             self.replace_recipes]).encode())
+                             self.replace_recipes, self.photos_only]).encode())
         return h.hexdigest()
 
     def _dialog(self):
@@ -218,14 +220,55 @@ class RestaurantImport(models.TransientModel):
         digits = self.env['decimal.precision'].precision_get('Product Price')
         return float_round(value, precision_digits=digits)
 
+    def _photo_value(self, row, photos, product):
+        # The template image is shared across companies when no company is
+        # assigned. Never alter a shared product from this company-specific wizard.
+        if not product or product.company_id != self.company_id:
+            raise ValueError('Photos can only be updated on existing products belonging to the selected company.')
+        filename = norm(row['photo'])
+        if filename not in photos:
+            raise ValueError(f"Photo {row['photo']} is missing from the ZIP.")
+        return photos[filename]
+
+    def _prepare_photos_only(self, menu, photos, errors):
+        products, visited = {}, set()
+        skipped = 0
+        if not photos:
+            errors.append('Photos Only requires a non-empty photo ZIP.')
+        for key, row in menu.items():
+            if row['action'] == 'skip' or not row['photo']:
+                skipped += 1
+                continue
+            try:
+                if not row['external'] and not row['code']:
+                    raise ValueError('An external ID or internal reference is required for a photo-only import.')
+                # Keep semantics force a match to an existing product.
+                product = self._find_product(dict(row, action='keep'), menu=True)
+                if product.id in visited:
+                    raise ValueError('The same Odoo product has more than one photo row.')
+                photo = self._photo_value(row, photos, product)
+                visited.add(product.id)
+                products[key] = dict(row=row, record=product, vals={'image_1920': photo},
+                                     uom=product.uom_id, menu=True)
+            except (ValueError, UserError) as exc:
+                errors.append(f"{row['pos']}: {exc}")
+        if not products:
+            errors.append('No existing menu product photos were matched.')
+        preview = ['PHOTOS ONLY — No prices, inventory, supplier prices or recipes will be changed.',
+                   f'Photos to update: {len(products)}', f'Menu rows skipped: {skipped}', '', 'PHOTO PLAN']
+        preview += [f"UPDATE IMAGE | {p['row']['name']} | {p['row']['photo']}" for p in products.values()]
+        return dict(products=products, suppliers={}, boms={}, order=[]), errors, preview
+
     def _prepare(self):
         self._check_company()
         try:
-            menu, ingredients, recipes, order, errors = read_workbook(base64.b64decode(self.workbook or b'', validate=True))
+            menu, ingredients, recipes, order, errors = read_workbook(base64.b64decode(self.workbook or b'', validate=True), menu_only=self.photos_only)
             photos = read_photos(base64.b64decode(self.photos, validate=True)) if self.photos else {}
         except Exception as exc:
             # Wrong/malformed input is reported before any record can be touched.
             return None, [str(exc)], []
+        if self.photos_only:
+            return self._prepare_photos_only(menu, photos, errors)
         warnings, products, used_ids, used_refs, supplier_records, bom_plans = [], {}, {}, {}, {}, {}
         counts = {'menu new': 0, 'menu update': 0, 'menu kept': 0, 'menu skipped': 0,
                   'ingredients new': 0, 'ingredients existing': 0, 'recipes new': 0,
@@ -290,9 +333,14 @@ class RestaurantImport(models.TransientModel):
                             if row['code']:
                                 vals['default_code'] = row['code']
                     else:
-                        if row['photo'] or (product and (norm(product.name) != key or
-                                (isinstance(row['price'], (int, float)) and abs(product.list_price - self._sale_price(row['price'])) > .00001))):
-                            warnings.append(f"{row['pos']}: Keep selected; product edits/photos will be ignored.")
+                        if row['photo']:
+                            if photos:
+                                vals['image_1920'] = self._photo_value(row, photos, product)
+                            else:
+                                warnings.append(f"{row['pos']}: No photo ZIP uploaded; existing image kept.")
+                        if product and (norm(product.name) != key or
+                                (isinstance(row['price'], (int, float)) and abs(product.list_price - self._sale_price(row['price'])) > .00001)):
+                            warnings.append(f"{row['pos']}: Keep selected; non-photo product edits will be ignored.")
                     uom = product.uom_id if product else self._uom('pc')
                     counts['menu kept' if product and not update else 'menu update' if product else 'menu new'] += 1
                 else:
@@ -408,6 +456,7 @@ class RestaurantImport(models.TransientModel):
             errors.append('No included products or ingredients to import.')
         preview = [f'{key.capitalize()}: {value}' for key, value in counts.items()]
         preview += ['','PRODUCT PLAN'] + [f"{'UPDATE' if p['record'] else 'CREATE'} | {p['row']['name']}" for p in products.values() if p['vals'] or not p['menu']]
+        preview += ['', 'PHOTO PLAN'] + [f"UPDATE IMAGE | {p['row']['name']} | {p['row']['photo']}" for p in products.values() if 'image_1920' in p['vals']]
         preview += ['','RECIPE PLAN'] + [f"{p['action'].upper()} | {products[key]['row']['name']} | {len(p['lines'])} components" for key,p in bom_plans.items()]
         preview += ['', 'MENU PRICE PLAN (gross → Odoo net; SAR)'] + [
             f"{p['row']['name']} | {p['row']['gross_price']:.2f} incl. VAT ({p['row']['vat_rate']:g}%) → {p['vals']['list_price']:.4f} excl. VAT"

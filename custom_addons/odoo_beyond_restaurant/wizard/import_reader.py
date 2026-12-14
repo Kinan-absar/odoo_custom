@@ -97,7 +97,7 @@ def read_photos(raw):
     return photos
 
 
-def read_workbook(raw):
+def read_workbook(raw, menu_only=False):
     # Check ZIP size before openpyxl parses the XML.
     with safe_zip(raw):
         pass
@@ -108,6 +108,8 @@ def read_workbook(raw):
                     '2 Ingredients': (18, 8, ['Ingredient or item name', 'Buy or make?', 'Purchase quantity', 'Unit', 'Total price including VAT', 'Supplier name', 'VAT rate']),
                     '3 Recipes': (18, 7, ['Meal or prepared item', 'Ingredient name', 'Quantity used', 'Unit', 'Amount made', 'Output unit'])}
         for tab, (start, width, headers) in expected.items():
+            if menu_only and tab != '1 Menu':
+                continue
             if tab not in book.sheetnames:
                 raise ValueError(f'Missing worksheet: {tab}. Download/use the updated restaurant workbook.')
             sheet = book[tab]
@@ -134,9 +136,9 @@ def read_workbook(raw):
                             raise ValueError('Action must be Keep, Update or Skip.')
                         if key in menu:
                             raise ValueError(f'Duplicate menu name: {name}.')
-                        rate = vat_percent(vals[7]) if action != 'skip' else None
-                        gross = (number(vals[1], 'Selling price including VAT') if action == 'update'
-                                 or (action == 'keep' and vals[1] not in (None, '')) else None)
+                        rate = vat_percent(vals[7]) if not menu_only and action != 'skip' else None
+                        gross = (number(vals[1], 'Selling price including VAT') if not menu_only and
+                                 (action == 'update' or (action == 'keep' and vals[1] not in (None, ''))) else None)
                         menu[key] = dict(name=name, price=net_of_vat(gross, rate) if gross is not None else None,
                                          gross_price=gross, vat_rate=rate,
                                          category=label(vals[2]), photo=label(vals[3]), action=action,

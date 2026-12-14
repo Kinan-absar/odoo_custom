@@ -134,3 +134,6 @@ times, account mapping, historical transactions, and tax settings are outside
 this data import. Test automatic POS consumption, purchase/manufacture
 replenishment and accounting separately after the master data is approved.
 Local tests cover workbook parsing and validation, not live Odoo ORM execution.
+
+### Menu photographs (18.0.2.1.2)
+Select the company, upload the restaurant workbook and matching photo ZIP, then select **Photos Only** to update menu images without touching other data. Validate first and inspect the PHOTO PLAN. A full data import may also use the supplied ZIP; rows marked Keep receive only their referenced image, not edits to price or other menu settings. Shared products are rejected. If the ZIP is omitted in a normal import, Keep rows retain their current images. The workbook and ZIP must be generated as a matched pair.

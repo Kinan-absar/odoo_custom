@@ -99,6 +99,20 @@ class TestRestaurantImportReader(unittest.TestCase):
         self.assertTrue(any('VAT rate must be 15 or 0' in e for e in errors))
         self.assertTrue(any('VAT blank' in e for e in errors))
 
+    def test_photo_only_ignores_unrelated_prices_and_recipes(self):
+        raw = sample_workbook(menu=[['Meal', 'not a price', None, 'meal.jpg', 'Keep', 'M-1', None, 99]],
+                              ingredients=[['Chicken','Buy',0,'kg',100,'Supplier']],
+                              recipes=[['Meal','Missing Ingredient',150,'g',1,'pc']])
+        menu, ingredients, recipes, order, errors = read_workbook(raw, menu_only=True)
+        self.assertFalse(errors)
+        self.assertEqual(menu['meal']['photo'], 'meal.jpg')
+        self.assertEqual(menu['meal']['code'], 'M-1')
+        self.assertIsNone(menu['meal']['price'])
+        self.assertFalse(ingredients)
+        self.assertFalse(recipes)
+        self.assertFalse(order)
+        self.assertTrue(read_workbook(raw)[-1])
+
     def test_photos_and_duplicates(self):
         img = io.BytesIO()
         Image.new('RGB',(8,8),'red').save(img, format='PNG')
