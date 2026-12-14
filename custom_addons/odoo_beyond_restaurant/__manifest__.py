@@ -1,6 +1,6 @@
 {
     'name': 'Odoo Beyond - Restaurant & Food Cost',
-    'version': '18.0.2.0.0',
+    'version': '18.0.2.0.1',
     'category': 'Sales/Point of Sale',
     'summary': 'Restaurant recipes, ingredient costing, stock control and kitchen preparation',
     'author': 'Odoo Beyond',

@@ -1,3 +1,13 @@
+# Hotfix – 18.0.2.0.1
+- Fix the Ingredient Stock Control Owl rendering error (`ctx.String is not a function`).
+- Normalize warehouse option IDs in component JavaScript before rendering the
+  select, preserving string values for selection and numeric IDs for the RPC.
+- No backend, stock, accounting, access, or business-workflow changes.
+- Upgrade the installed addon in staging and reload the browser assets.
+  Verify Stock Control opens, the selected warehouse is displayed, selecting
+  a different warehouse and clicking Refresh loads its stock, and product
+  links and ingredient search work.
+
 # Final release – 18.0.2.0.0
 ## Upgrade from 18.0.1.0.0
 Keep the technical name **odoo_beyond_restaurant**. Replace the folder in the

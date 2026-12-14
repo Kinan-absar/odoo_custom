@@ -41,7 +41,12 @@ class IngredientStock extends Component {
             const data = await this.orm.call("obr.restaurant.dashboard", "get_ingredient_stock", [
                 Number(this.state.warehouse) || null,
             ]);
-            this.state.data = data;
+            // A select model uses string values. Convert IDs in JavaScript,
+            // not in the Owl template (where String is resolved on the context).
+            this.state.data = {
+                ...data,
+                warehouses: data.warehouses.map(w => ({ ...w, value: String(w.id) })),
+            };
             this.state.warehouse = String(data.warehouse_id || "");
         } finally {
             this.state.busy = false;

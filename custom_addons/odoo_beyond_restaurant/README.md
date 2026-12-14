@@ -1,5 +1,5 @@
 # Odoo Beyond – Restaurant & Food Cost
-Version 18.0.2.0.0 | Odoo 18 | LGPL-3
+Version 18.0.2.0.1 | Odoo 18 | LGPL-3
 
 ## What this addon does
 Restaurant is a separate backend app built on standard Odoo records. Recipes are actual
