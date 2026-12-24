@@ -1,0 +1,1570 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* absar_website
+# 	* absar_website_crm
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 18:11+0000\n"
+"PO-Revision-Date: 2026-12-24 18:11+0000\n"
+"Last-Translator: \n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "18 months"
+msgstr "18 شهرًا"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "2 months"
+msgstr "شهران"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "2016, Riyadh"
+msgstr "2016، الرياض"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "24 months"
+msgstr "24 شهرًا"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "3 months"
+msgstr "3 أشهر"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "30 months"
+msgstr "30 شهرًا"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "3D model of the Taakad building"
+msgstr "نموذج ثلاثي الأبعاد لمبنى تأكد"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "3D model. Drag, or use the arrow keys, to turn it"
+msgstr "نموذج ثلاثي الأبعاد. اسحب أو استخدم مفاتيح الأسهم لتدويره"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "3D visualization"
+msgstr "التصور ثلاثي الأبعاد"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "6 months"
+msgstr "6 أشهر"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.company
+msgid "<b class=\"t\">CEO</b>"
+msgstr "<b class=\"t\">الرئيس التنفيذي</b>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.company
+msgid ""
+"<b class=\"t\">Commercial registration</b><span class=\"t\">Ministry of "
+"Commerce</span><bdi>7010229446</bdi>"
+msgstr ""
+"<b class=\"t\">السجل التجاري</b><span class=\"t\">وزارة "
+"التجارة</span><bdi>7010229446</bdi>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.company
+msgid ""
+"<b class=\"t\">Riyadh Chamber membership</b><span class=\"t\">Riyadh "
+"Chamber</span><bdi>407269</bdi>"
+msgstr ""
+"<b class=\"t\">عضوية غرفة الرياض</b><span class=\"t\">غرفة "
+"الرياض</span><bdi>407269</bdi>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.company
+msgid ""
+"<b class=\"t\">VAT registration</b><span class=\"t\">Zakat, Tax and Customs "
+"Authority</span><bdi>311439141800003</bdi>"
+msgstr ""
+"<b class=\"t\">تسجيل ضريبة القيمة المضافة</b><span class=\"t\">هيئة الزكاة "
+"والضريبة والجمارك</span><bdi>311439141800003</bdi>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.company
+#: model_terms:ir.ui.view,arch_db:absar_website.contact
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "<bdi dir=\"ltr\">+966 11 413 3233</bdi>"
+msgstr "<bdi dir=\"ltr\">+966 11 413 3233</bdi>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.contact
+msgid "<bdi>info@absar-alomran.com</bdi>"
+msgstr "<bdi>info@absar-alomran.com</bdi>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid ""
+"<i class=\"t\">0</i><i class=\"t\">6</i><i class=\"t\">12</i><i "
+"class=\"t\">18</i><i class=\"t\">24</i><i class=\"t\">30</i>"
+msgstr ""
+"<i class=\"t\">0</i><i class=\"t\">6</i><i class=\"t\">12</i><i "
+"class=\"t\">18</i><i class=\"t\">24</i><i class=\"t\">30</i>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "<span class=\"hold\">Pause</span><span class=\"go\">Play</span>"
+msgstr "<span class=\"hold\">إيقاف</span><span class=\"go\">تشغيل</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "<span class=\"mo\">18 months</span>"
+msgstr "<span class=\"mo\">18 شهرًا</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "<span class=\"mo\">2 months</span>"
+msgstr "<span class=\"mo\">شهران</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "<span class=\"mo\">24 months</span>"
+msgstr "<span class=\"mo\">24 شهرًا</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "<span class=\"mo\">3 months</span>"
+msgstr "<span class=\"mo\">3 أشهر</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "<span class=\"mo\">30 months</span>"
+msgstr "<span class=\"mo\">30 شهرًا</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.contact
+msgid ""
+"<span class=\"s_website_form_label_content\">Company</span> <span "
+"class=\"t\">(optional)</span>"
+msgstr ""
+"<span class=\"s_website_form_label_content\">الشركة</span> <span "
+"class=\"t\">(اختياري)</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.contact
+msgid "<span class=\"s_website_form_label_content\">Email</span>"
+msgstr "<span class=\"s_website_form_label_content\">البريد الإلكتروني</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.contact
+msgid ""
+"<span class=\"s_website_form_label_content\">Phone</span> <span "
+"class=\"t\">(optional)</span>"
+msgstr ""
+"<span class=\"s_website_form_label_content\">الهاتف</span> <span "
+"class=\"t\">(اختياري)</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.contact
+msgid ""
+"<span class=\"s_website_form_label_content\">Tell us about the "
+"project</span>"
+msgstr "<span class=\"s_website_form_label_content\">حدثنا عن المشروع</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.contact
+msgid ""
+"<span class=\"s_website_form_label_content\">What do you want to "
+"build?</span>"
+msgstr "<span class=\"s_website_form_label_content\">ما الذي تريد بناءه؟</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.contact
+msgid "<span class=\"s_website_form_label_content\">Your name</span>"
+msgstr "<span class=\"s_website_form_label_content\">الاسم</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.contact
+msgid ""
+"<span class=\"t\">6359 Othman Ibn Affan Branch Rd, Al Ezdihar, Riyadh "
+"12485</span>"
+msgstr ""
+"<span class=\"t\">6359 طريق عثمان بن عفان الفرعي، حي الازدهار، الرياض "
+"12485</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.footer
+msgid "<span class=\"t\">ABSAR Alomran Company</span>"
+msgstr "<span class=\"t\">شركة أبصار العمران</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "<span class=\"t\">Bronze units beneath the tube</span>"
+msgstr "<span class=\"t\">الوحدات البرونزية أسفل المبنى</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "<span class=\"t\">Dental room</span>"
+msgstr "<span class=\"t\">عيادة الأسنان</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "<span class=\"t\">Digital engineering</span>"
+msgstr "<span class=\"t\">الهندسة الرقمية</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "<span class=\"t\">Entrance lobby and glass doors</span>"
+msgstr "<span class=\"t\">بهو المدخل والأبواب الزجاجية</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "<span class=\"t\">Fit-out and interiors</span>"
+msgstr "<span class=\"t\">التشطيبات والأعمال الداخلية</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.contact
+msgid "<span class=\"t\">Fit-out</span>"
+msgstr "<span class=\"t\">تشطيبات</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "<span class=\"t\">General contracting</span>"
+msgstr "<span class=\"t\">المقاولات العامة</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "<span class=\"t\">Lounge inside the tube</span>"
+msgstr "<span class=\"t\">صالة الجلوس داخل المبنى الأنبوبي</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.contact
+msgid "<span class=\"t\">MEP or fire systems</span>"
+msgstr "<span class=\"t\">كهروميكانيكا أو أنظمة حريق</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "<span class=\"t\">MEP works</span>"
+msgstr "<span class=\"t\">الأعمال الكهروميكانيكية</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "<span class=\"t\">Marble desk against timber walls</span>"
+msgstr "<span class=\"t\">مكتب رخامي أمام جدران خشبية</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.contact
+msgid "<span class=\"t\">New building</span>"
+msgstr "<span class=\"t\">مبنى جديد</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.contact
+msgid "<span class=\"t\">Not sure yet</span>"
+msgstr "<span class=\"t\">لست متأكدًا بعد</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "<span class=\"t\">Reception, ringed in black steel</span>"
+msgstr "<span class=\"t\">الاستقبال وأقواسه السوداء</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.contact
+msgid "<span class=\"t\">Renovation</span>"
+msgstr "<span class=\"t\">ترميم</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "<span class=\"t\">Seating by the timber core</span>"
+msgstr "<span class=\"t\">جلسة بجانب الجدار الخشبي</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "<span class=\"t\">Tables along the main walkway</span>"
+msgstr "<span class=\"t\">طاولات على امتداد الممر الرئيسي</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "<span class=\"t\">The raised tube over the car park</span>"
+msgstr "<span class=\"t\">المبنى الأنبوبي فوق المواقف</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "<span class=\"t\">Timber-lined corridor to the clinics</span>"
+msgstr "<span class=\"t\">الممر الخشبي المؤدي إلى العيادات</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid ""
+"<span class=\"who\"><b class=\"t\">ACC, Durma</b><span class=\"t\">Central "
+"kitchen</span></span><span class=\"run\"><span class=\"len\"/><span "
+"class=\"mo\">6 months</span></span>"
+msgstr ""
+"<span class=\"who\"><b class=\"t\">ACC، ضرما</b><span class=\"t\">مطبخ "
+"مركزي</span></span><span class=\"run\"><span class=\"len\"/><span "
+"class=\"mo\">6 أشهر</span></span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid ""
+"<span class=\"who\"><b class=\"t\">ALMARAI</b><span class=\"t\">Electrical "
+"works</span></span><span class=\"run\"><span class=\"len\"/><span "
+"class=\"mo\">3 months</span></span>"
+msgstr ""
+"<span class=\"who\"><b class=\"t\">المراعي</b><span class=\"t\">أعمال "
+"كهربائية</span></span><span class=\"run\"><span class=\"len\"/><span "
+"class=\"mo\">3 أشهر</span></span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid ""
+"<span class=\"who\"><b class=\"t\">Dar Khuzam Housing</b><span "
+"class=\"t\">Fire and civil defense systems</span></span>"
+msgstr ""
+"<span class=\"who\"><b class=\"t\">دار خزام للإسكان</b><span "
+"class=\"t\">أنظمة الحريق والدفاع المدني</span></span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid ""
+"<span class=\"who\"><b class=\"t\">Dar Taiba Housing</b><span "
+"class=\"t\">Fire and civil defense systems, Madinah</span></span>"
+msgstr ""
+"<span class=\"who\"><b class=\"t\">إسكان دار طيبة</b><span class=\"t\">أنظمة"
+" الحريق والدفاع المدني، المدينة المنورة</span></span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid ""
+"<span class=\"who\"><b class=\"t\">ELIE SAAB</b><span class=\"t\">Fashion "
+"boutique</span></span>"
+msgstr ""
+"<span class=\"who\"><b class=\"t\">إيلي صعب</b><span class=\"t\">متجر "
+"أزياء</span></span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid ""
+"<span class=\"who\"><b class=\"t\">SALT</b><span "
+"class=\"t\">Restaurant</span></span>"
+msgstr "<span class=\"who\"><b class=\"t\">سولت</b><span class=\"t\">مطعم</span></span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid ""
+"<span class=\"who\"><b class=\"t\">Taakad</b><span class=\"t\">Medical "
+"complex, Riyadh</span><span class=\"tag\">See it in 3D</span></span>"
+msgstr ""
+"<span class=\"who\"><b class=\"t\">تأكد</b><span class=\"t\">مجمع طبي، "
+"الرياض</span><span class=\"tag\">شاهده بنموذج ثلاثي الأبعاد</span></span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid ""
+"<span data-for=\"done\">White panels, glazing and bronze ground units, as it"
+" stands today.</span><span data-for=\"steel\" hidden=\"hidden\">Steel ribs "
+"carried on groups of V-shaped columns.</span><span data-for=\"mep\" "
+"hidden=\"hidden\">Air ducts in grey, fire lines in red, water in blue and "
+"power in gold.</span><span data-for=\"plan\" hidden=\"hidden\">The same "
+"building as a line model, before anything is ordered.</span><span data-"
+"for=\"inside\" hidden=\"hidden\">The main walkway, between timber walls and "
+"the glazing.</span>"
+msgstr ""
+"<span data-for=\"done\">ألواح بيضاء وواجهات زجاجية ووحدات أرضية برونزية، كما"
+" هو اليوم.</span><span data-for=\"steel\" hidden=\"hidden\">أقواس فولاذية "
+"ترتكز على مجموعات من الأعمدة على شكل حرف V.</span><span data-for=\"mep\" "
+"hidden=\"hidden\">مجاري الهواء بالرمادي، وخطوط الحريق بالأحمر، والمياه "
+"بالأزرق، والكهرباء بالذهبي.</span><span data-for=\"plan\" "
+"hidden=\"hidden\">المبنى نفسه كنموذج خطي قبل طلب أي مواد.</span><span data-"
+"for=\"inside\" hidden=\"hidden\">الممر الرئيسي بين الجدران الخشبية والواجهة "
+"الزجاجية.</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "<strong class=\"t\">Almarai</strong><span class=\"t\">Electrical works</span>"
+msgstr "<strong class=\"t\">المراعي</strong><span class=\"t\">أعمال كهربائية</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid ""
+"<strong class=\"t\">Alrawaf</strong><span class=\"t\">Developer of Dar "
+"Khuzam and Dar Taiba</span>"
+msgstr ""
+"<strong class=\"t\">الرواف</strong><span class=\"t\">مطوّر دار خزام ودار "
+"طيبة</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid ""
+"<strong class=\"t\">Ascend Solutions</strong><span class=\"t\">Project "
+"partner</span>"
+msgstr ""
+"<strong class=\"t\">Ascend Solutions</strong><span class=\"t\">شريك "
+"مشاريع</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid ""
+"<strong class=\"t\">Dar Khuzam</strong><span class=\"t\">Fire and civil "
+"defense systems</span>"
+msgstr ""
+"<strong class=\"t\">دار خزام</strong><span class=\"t\">أنظمة الحريق والدفاع "
+"المدني</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid ""
+"<strong class=\"t\">Digital engineering.</strong> BIM models and 3D visuals "
+"catch clashes before anyone reaches the site."
+msgstr ""
+"<strong class=\"t\">الهندسة الرقمية.</strong> نماذج BIM وتصور ثلاثي الأبعاد "
+"لكشف التعارضات قبل بدء التنفيذ."
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid ""
+"<strong class=\"t\">ELIE SAAB</strong><span class=\"t\">Fashion boutique, "
+"turnkey</span>"
+msgstr ""
+"<strong class=\"t\">إيلي صعب</strong><span class=\"t\">متجر أزياء، تسليم "
+"مفتاح</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid ""
+"<strong class=\"t\">Fit-out and interiors.</strong> Offices, shops, "
+"restaurants and clinics, finished and ready to open."
+msgstr ""
+"<strong class=\"t\">التشطيبات والأعمال الداخلية.</strong> مكاتب ومتاجر "
+"ومطاعم وعيادات، جاهزة للافتتاح."
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid ""
+"<strong class=\"t\">General contracting.</strong> Civil and structural "
+"works, turnkey. Also waterproofing, stamped concrete and specialist "
+"flooring."
+msgstr ""
+"<strong class=\"t\">المقاولات العامة.</strong> أعمال مدنية وإنشائية بنظام "
+"تسليم مفتاح، إضافةً إلى العزل المائي والخرسانة المطبوعة والأرضيات المتخصصة."
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid ""
+"<strong class=\"t\">Health Holding</strong><span class=\"t\">Taakad medical "
+"complex, Riyadh</span>"
+msgstr ""
+"<strong class=\"t\">الصحة القابضة</strong><span class=\"t\">مجمع تأكد الطبي،"
+" الرياض</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid ""
+"<strong class=\"t\">MEP works.</strong> HVAC, electrical, plumbing, medical "
+"gas and fire systems, by our own engineers."
+msgstr ""
+"<strong class=\"t\">الأعمال الكهروميكانيكية.</strong> تكييف وكهرباء وسباكة "
+"وغازات طبية وأنظمة حريق بأيدي مهندسينا."
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "<strong class=\"t\">SALT</strong><span class=\"t\">Restaurant, turnkey</span>"
+msgstr "<strong class=\"t\">سولت</strong><span class=\"t\">مطعم، تسليم مفتاح</span>"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.company
+msgid "A Riyadh contractor, building since 2016"
+msgstr "شركة مقاولات من الرياض تبني منذ 2016"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid ""
+"A medical complex beside the highway in Riyadh, built turnkey for Health "
+"Holding. Our largest project to date."
+msgstr ""
+"مجمع طبي على الطريق السريع في الرياض نفذناه للصحة القابضة بنظام تسليم مفتاح،"
+" وهو أكبر مشاريعنا حتى اليوم."
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.footer
+msgid "ABSAR Alomran Company"
+msgstr "شركة أبصار العمران"
+
+#. module: absar_website
+#: model:ir.ui.view,website_meta_description:absar_website.company
+msgid ""
+"ABSAR Alomran is a Riyadh contractor building since 2016, with its own MEP "
+"and digital engineering teams."
+msgstr ""
+"أبصار العمران شركة مقاولات من الرياض تبني منذ 2016 بفرقها الخاصة في "
+"الكهروميكانيكا والهندسة الرقمية."
+
+#. module: absar_website
+#: model:ir.ui.view,website_meta_title:absar_website.home
+msgid "ABSAR Alomran | Contracting, fit-out and MEP in Riyadh"
+msgstr "أبصار العمران | مقاولات وتشطيبات وأعمال كهروميكانيكية في الرياض"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.header
+msgid "ABSAR Alomran, home"
+msgstr "أبصار العمران، الصفحة الرئيسية"
+
+#. module: absar_website
+#: model:ir.model.fields,field_description:absar_website.field_res_config_settings__absar_design
+#: model:ir.model.fields,field_description:absar_website.field_website__absar_design
+#: model_terms:ir.ui.view,arch_db:absar_website.res_config_settings_view_form
+msgid "ABSAR design"
+msgstr "تصميم أبصار"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "ACC, Durma"
+msgstr "ACC، ضرما"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "ALMARAI"
+msgstr "المراعي"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "Aerial view of the finished Taakad building in Riyadh"
+msgstr "صورة جوية لمبنى تأكد في الرياض"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "All"
+msgstr "الكل"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "All projects, drawn to their length"
+msgstr "كل المشاريع بحسب مدتها"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "Almarai"
+msgstr "المراعي"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "Alrawaf"
+msgstr "الرواف"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.contact
+msgid "An estimate based on what we saw."
+msgstr "تقدير مبني على ما رأيناه."
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "Ascend Solutions"
+msgstr "Ascend Solutions"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.contact
+msgid "At no cost to you."
+msgstr "دون أي تكلفة عليك."
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.company
+msgid "BIM coordinators"
+msgstr "منسقو BIM"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "BIM models"
+msgstr "نماذج BIM"
+
+#. module: absar_website
+#: model:ir.ui.view,website_meta_description:absar_website.contact
+msgid ""
+"Book a free site visit with ABSAR Alomran in Riyadh, or call +966 11 413 "
+"3233."
+msgstr ""
+"احجز زيارة مجانية للموقع مع أبصار العمران في الرياض، أو اتصل على ‎+966 11 "
+"413 3233."
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.company
+#: model_terms:ir.ui.view,arch_db:absar_website.header
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "Book a site visit"
+msgstr "احجز زيارة للموقع"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Bronze units beneath the tube"
+msgstr "الوحدات البرونزية أسفل المبنى"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Central kitchen"
+msgstr "مطبخ مركزي"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "Civil and structural works"
+msgstr "الأعمال المدنية والإنشائية"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "Clash detection before site work"
+msgstr "كشف التعارضات قبل التنفيذ"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "Clashes are found on screen"
+msgstr "التعارضات تُكشف على الشاشة"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Client"
+msgstr "العميل"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "Clients and partners"
+msgstr "العملاء والشركاء"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "Commercial and retail"
+msgstr "التجاري والتجزئة"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.footer
+#: model_terms:ir.ui.view,arch_db:absar_website.header
+msgid "Company"
+msgstr "الشركة"
+
+#. module: absar_website
+#: model:ir.ui.view,website_meta_title:absar_website.company
+msgid "Company | ABSAR Alomran"
+msgstr "الشركة | أبصار العمران"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "Concrete and steel structures"
+msgstr "الهياكل الخرسانية والمعدنية"
+
+#. module: absar_website
+#: model:ir.model,name:absar_website.model_res_config_settings
+msgid "Config Settings"
+msgstr "تهيئة الإعدادات "
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.footer
+msgid "Contact"
+msgstr "تواصل معنا"
+
+#. module: absar_website
+#: model:ir.ui.view,website_meta_title:absar_website.contact
+msgid "Contact | ABSAR Alomran"
+msgstr "تواصل معنا | أبصار العمران"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "Dar Khuzam"
+msgstr "دار خزام"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "Dar Khuzam Housing"
+msgstr "دار خزام للإسكان"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Dar Khuzam Housing, Fire and civil defense systems"
+msgstr "دار خزام للإسكان، أنظمة الحريق والدفاع المدني"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "Dar Taiba Housing"
+msgstr "إسكان دار طيبة"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Dar Taiba Housing, Fire and civil defense systems, Madinah"
+msgstr "إسكان دار طيبة، أنظمة الحريق والدفاع المدني، المدينة المنورة"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "Dar Taiba apartment blocks under a clear sky"
+msgstr "مباني إسكان دار طيبة"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Dental room"
+msgstr "عيادة الأسنان"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Developer"
+msgstr "المطوّر"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "Digital engineering"
+msgstr "الهندسة الرقمية"
+
+#. module: absar_website
+#: model:ir.ui.view,website_meta_description:absar_website.services
+msgid ""
+"Digital engineering, general contracting, MEP works, fit-out and interiors, "
+"all from one Riyadh contractor."
+msgstr ""
+"الهندسة الرقمية والمقاولات العامة والأعمال الكهروميكانيكية والتشطيبات من "
+"مقاول واحد في الرياض."
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Drawing"
+msgstr "الرسم"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Duration"
+msgstr "المدة"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Durma"
+msgstr "ضرما"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "ELIE SAAB"
+msgstr "إيلي صعب"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "ELIE SAAB boutique interior with curved seating and marble floor"
+msgstr "متجر إيلي صعب من الداخل بأرضية رخامية ومقاعد منحنية"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "ELIE SAAB, Fashion boutique"
+msgstr "إيلي صعب، متجر أزياء"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.company
+msgid "Electrical engineers"
+msgstr "مهندسو الكهرباء"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Electrical works"
+msgstr "أعمال كهربائية"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.contact
+msgid "Enter an email address such as name@company.com."
+msgstr "أدخل بريدًا إلكترونيًا مثل name@company.com."
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Entrance lobby and glass doors"
+msgstr "بهو المدخل والأبواب الزجاجية"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "Established"
+msgstr "التأسيس"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "Explore Taakad"
+msgstr "استكشف تأكد"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Fashion boutique"
+msgstr "متجر أزياء"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.contact
+msgid "Fill in this field."
+msgstr "يرجى تعبئة هذا الحقل."
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Filter by sector"
+msgstr "التصفية حسب القطاع"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.company
+msgid "Finance Director"
+msgstr "المدير المالي"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Finished"
+msgstr "المبنى المكتمل"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "Fire and civil defense systems"
+msgstr "أنظمة الحريق والدفاع المدني"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "Fire fighting and alarm"
+msgstr "مكافحة الحريق وإنذاره"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid ""
+"Fire pump station with red pipework in front of the Dar Khuzam housing "
+"blocks"
+msgstr "محطة مضخات الحريق أمام مباني دار خزام"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "First we build it on screen"
+msgstr "نبنيه أولًا على الشاشة"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "Fit-out and interiors"
+msgstr "التشطيبات والأعمال الداخلية"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Food and hospitality"
+msgstr "الأغذية والضيافة"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.footer
+msgid "Footer"
+msgstr "روابط أسفل الصفحة"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "Four trades, one building"
+msgstr "أربعة تخصصات في مبنى واحد"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid ""
+"From civil works to final finishes, you have a single point of contact."
+msgstr "من الأعمال المدنية إلى التشطيب النهائي، جهة تواصل واحدة."
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "General contracting"
+msgstr "المقاولات العامة"
+
+#. module: absar_website
+#: model:ir.ui.view,website_meta_description:absar_website.home
+msgid ""
+"General contracting, fit-out and MEP in Riyadh. Turnkey projects across "
+"Saudi Arabia since 2016."
+msgstr ""
+"مقاولات عامة وتشطيبات وأعمال كهروميكانيكية في الرياض. مشاريع تسليم مفتاح في "
+"أنحاء المملكة منذ 2016."
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.company
+msgid "HVAC engineers"
+msgstr "مهندسو التكييف"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "HVAC, electrical and plumbing"
+msgstr "التكييف والكهرباء والسباكة"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "Handover"
+msgstr "التسليم"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.res_config_settings_view_form
+msgid ""
+"Header, footer, styles and homepage of the ABSAR website. Switch off to go "
+"back to the previous homepage."
+msgstr ""
+"رأس وتذييل وتنسيق والصفحة الرئيسية لموقع أبصار. أوقفه للعودة إلى الصفحة "
+"الرئيسية السابقة."
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Health Holding"
+msgstr "الصحة القابضة"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "Healthcare"
+msgstr "الرعاية الصحية"
+
+#. module: absar_website
+#: model:ir.ui.view,website_meta_description:absar_website.projects
+msgid ""
+"Healthcare, housing, hospitality and retail projects by ABSAR Alomran, drawn"
+" to the time each one took."
+msgstr ""
+"مشاريع أبصار العمران في الرعاية الصحية والإسكان والضيافة والتجزئة، مع مدة "
+"تنفيذ كل مشروع."
+
+#. module: absar_website
+#: model:ir.model.fields,field_description:absar_website.field_website__absar_previous_homepage
+msgid "Homepage before the ABSAR design"
+msgstr "الصفحة الرئيسية قبل تصميم أبصار"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "Hospitality"
+msgstr "الضيافة"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Housing"
+msgstr "الإسكان"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "How long it really took"
+msgstr "كم استغرق كل مشروع"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.company
+msgid "How the company is built"
+msgstr "كيف بُنيت الشركة"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "How we keep it on track"
+msgstr "كيف نُبقي المشروع على المسار"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "Illuminated SALT restaurant sign beside a palm tree at dusk"
+msgstr "لوحة مطعم سولت المضيئة بجانب نخلة عند الغروب"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Inside"
+msgstr "من الداخل"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "Interior"
+msgstr "الداخل"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.footer
+#: model_terms:ir.ui.view,arch_db:absar_website.header
+msgid "Jobs"
+msgstr "الوظائف"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "Laboratories"
+msgstr "المختبرات"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "Landscaping and specialist flooring"
+msgstr "تنسيق المواقع والأرضيات المتخصصة"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Length of each project, in months"
+msgstr "مدة كل مشروع بالأشهر"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Location"
+msgstr "الموقع"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.company
+msgid "Logistics and site coordination"
+msgstr "اللوجستيات وتنسيق المواقع"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Lounge inside the tube"
+msgstr "صالة الجلوس داخل المبنى الأنبوبي"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.company
+msgid "MEP"
+msgstr "إدارة الأعمال الكهروميكانيكية"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.company
+msgid "MEP Manager"
+msgstr "مدير الأعمال الكهروميكانيكية"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "MEP works"
+msgstr "الأعمال الكهروميكانيكية"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Madinah"
+msgstr "المدينة المنورة"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.header
+msgid "Main"
+msgstr "الرئيسية"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Marble desk against timber walls"
+msgstr "مكتب رخامي أمام جدران خشبية"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "Medical gas"
+msgstr "الغازات الطبية"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.header
+msgid "Menu"
+msgstr "القائمة"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "Models that speed up approvals"
+msgstr "نماذج تسرّع الاعتمادات"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Next"
+msgstr "التالي"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "One team answers for all of it"
+msgstr "فريق واحد مسؤول عن كل شيء"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid ""
+"One view of one building, sliced into the four things we do. Choose a slice "
+"to open it."
+msgstr ""
+"مشهد واحد لمبنى واحد، مقسّم إلى الأعمال الأربعة التي ننفذها. اختر شريحة "
+"لفتحها."
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.contact
+msgid "Open in Google Maps"
+msgstr "افتح في خرائط جوجل"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.company
+msgid "Operations"
+msgstr "إدارة العمليات"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Photo"
+msgstr "صورة"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.company
+msgid "Planning and scheduling"
+msgstr "التخطيط والجدولة"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.company
+msgid "Plumbing engineers"
+msgstr "مهندسو السباكة"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Previous"
+msgstr "السابق"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.company
+msgid "Procurement"
+msgstr "المشتريات"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.company
+msgid "Project Manager"
+msgstr "مدير المشروع"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.footer
+#: model_terms:ir.ui.view,arch_db:absar_website.header
+msgid "Projects"
+msgstr "المشاريع"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.company
+msgid "Projects Director"
+msgstr "مدير المشاريع"
+
+#. module: absar_website
+#: model:ir.ui.view,website_meta_title:absar_website.projects
+msgid "Projects | ABSAR Alomran"
+msgstr "المشاريع | أبصار العمران"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.company
+msgid "QA/QC engineers"
+msgstr "مهندسو ضبط الجودة"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "Quality is checked at every stage"
+msgstr "الجودة تُفحص في كل مرحلة"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Rawaf bin Sulaiman Alrawaf"
+msgstr "رواف بن سليمان الرواف"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Reception, ringed in black steel"
+msgstr "الاستقبال وأقواسه السوداء"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.company
+msgid "Registered and on record"
+msgstr "مسجّلون رسميًا"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.company
+msgid ""
+"Reliable, efficient and innovative construction, in line with Saudi Vision "
+"2030."
+msgstr "حلول إنشائية موثوقة وفعالة ومبتكرة، تتوافق مع رؤية المملكة 2030."
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Restaurant"
+msgstr "مطعم"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Retail"
+msgstr "التجزئة"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Riyadh"
+msgstr "الرياض"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "Riyadh Chamber membership"
+msgstr "عضوية غرفة الرياض"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "SALT"
+msgstr "سولت"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "SALT, Restaurant"
+msgstr "سولت، مطعم"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Scope"
+msgstr "النطاق"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Seating by the timber core"
+msgstr "جلسة بجانب الجدار الخشبي"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "See projects by sector"
+msgstr "شاهد المشاريع حسب القطاع"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "See the projects"
+msgstr "شاهد المشاريع"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.contact
+msgid "Send request"
+msgstr "أرسل الطلب"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.footer
+#: model_terms:ir.ui.view,arch_db:absar_website.header
+msgid "Services"
+msgstr "الخدمات"
+
+#. module: absar_website
+#: model:ir.ui.view,website_meta_title:absar_website.services
+msgid "Services | ABSAR Alomran"
+msgstr "الخدمات | أبصار العمران"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid ""
+"Seven of our more than 75 projects. Each bar is as long as the job was. Open"
+" one to look inside."
+msgstr ""
+"سبعة من أكثر من 75 مشروعًا. طول كل شريط يساوي مدة التنفيذ. افتح أي مشروع "
+"لرؤية التفاصيل."
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "Shops, restaurants, housing and kitchens"
+msgstr "متاجر ومطاعم وإسكان ومطابخ"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Show"
+msgstr "عرض"
+
+#. module: absar_website
+#: model:ir.model.fields,help:absar_website.field_res_config_settings__absar_design
+#: model:ir.model.fields,help:absar_website.field_website__absar_design
+msgid ""
+"Shows the ABSAR header, footer, styles and homepage on this website. Switch "
+"it off to go back to the previous homepage and header."
+msgstr ""
+"يعرض رأس وتذييل وتنسيق والصفحة الرئيسية لموقع أبصار. أوقفه للعودة إلى الصفحة"
+" الرئيسية والرأس السابقين."
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid ""
+"Since 2016 we have delivered more than 75 projects across the Kingdom, for "
+"government, developers and private owners, to the Saudi Building Code."
+msgstr ""
+"منذ 2016 سلّمنا أكثر من 75 مشروعًا في أنحاء المملكة، للجهات الحكومية "
+"والمطورين والملاك، وفق كود البناء السعودي."
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.company
+msgid "Site engineers"
+msgstr "مهندسو المواقع"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.contact
+msgid "So you know what happens next."
+msgstr "لتعرف الخطوات التالية."
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.footer
+msgid "Staff sign in"
+msgstr "دخول الموظفين"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.company
+#: model_terms:ir.ui.view,arch_db:absar_website.contact
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "Start with a free site visit"
+msgstr "ابدأ بزيارة مجانية للموقع"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Structure"
+msgstr "الهيكل"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Systems"
+msgstr "الأنظمة"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Taakad photos"
+msgstr "صور تأكد"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid ""
+"Taakad, a medical complex we delivered in Riyadh. It is our largest project "
+"to date."
+msgstr "تأكد، مجمع طبي نفذناه في الرياض، وهو أكبر مشاريعنا حتى اليوم."
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Tables along the main walkway"
+msgstr "طاولات على امتداد الممر الرئيسي"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.company
+msgid "Technical"
+msgstr "الإدارة الفنية"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.contact
+msgid ""
+"Tell us what you want to build and where. We reply to arrange the visit."
+msgstr "أخبرنا بما تريد بناءه وأين، وسنتواصل معك لترتيب الزيارة."
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.contact
+msgid "Thank you. We will contact you to arrange the visit."
+msgstr "شكرًا لك، سنتواصل معك لترتيب الزيارة."
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.company
+msgid "The finished main hall at Taakad"
+msgstr "القاعة الرئيسية المكتملة في تأكد"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "The hall, with ribs exposed"
+msgstr "القاعة وأقواسها الفولاذية الظاهرة"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "The names behind our projects"
+msgstr "الأسماء التي بنينا معها"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "The raised tube over the car park"
+msgstr "المبنى الأنبوبي فوق المواقف"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "The schedule is agreed first"
+msgstr "الجدول يُعتمد أولًا"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "Then concrete and steel"
+msgstr "ثم الخرسانة والحديد"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "Then everything you never see"
+msgstr "ثم كل ما لا تراه"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "Then the rooms people use"
+msgstr "ثم المساحات التي يعيشها الناس"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "This is Taakad in Riyadh. Scroll to take it apart and build it again."
+msgstr "هذا مبنى تأكد في الرياض. مرّر لتفككه وتبنيه من جديد."
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "This one is real"
+msgstr "وهذا هو الواقع"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "Timber-lined corridor"
+msgstr "ممر مكسو بالخشب"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Timber-lined corridor to the clinics"
+msgstr "الممر الخشبي المؤدي إلى العيادات"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.company
+msgid ""
+"To become a leading construction partner in Saudi Arabia, delivering high-"
+"quality turnkey projects."
+msgstr ""
+"أن نكون شريكًا رائدًا في قطاع البناء والتشييد في المملكة العربية السعودية من"
+" خلال مشاريع متكاملة عالية الجودة."
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "Trades are coordinated in the model before they meet on site."
+msgstr "ننسق بين التخصصات في النموذج قبل أن تلتقي في الموقع."
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Turnkey"
+msgstr "تسليم مفتاح"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "Turnkey delivery"
+msgstr "التنفيذ بنظام تسليم مفتاح"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "Unified national number"
+msgstr "الرقم الوطني الموحد"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "Vision"
+msgstr "الرؤية"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "Waiting area along the main walkway"
+msgstr "منطقة انتظار على امتداد الممر الرئيسي"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "Walk the finished building"
+msgstr "جولة في المبنى بعد اكتماله"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "Waterproofing and stamped concrete"
+msgstr "العزل المائي والخرسانة المطبوعة"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.company
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid ""
+"We assess the project and give you a realistic price estimate. You are free "
+"to decline."
+msgstr "نقيّم المشروع ونقدم لك تقديرًا واقعيًا للتكلفة، ولك حرية القرار."
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid ""
+"We build for government, housing developers, restaurants and cafés, shops "
+"and healthcare."
+msgstr ""
+"نبني للجهات الحكومية ومطوري الإسكان والمطاعم والمقاهي والمتاجر والقطاع "
+"الصحي."
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "We deliver against approved schedules, with consultants kept in step."
+msgstr "نسلّم وفق الجداول المعتمدة وبالتنسيق مع الاستشاريين."
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.company
+msgid ""
+"We deliver contracting, fit-out and turnkey projects in housing, retail, "
+"healthcare and hospitality, with our own MEP and digital engineering teams."
+msgstr ""
+"ننفذ أعمال المقاولات والتشطيبات ومشاريع تسليم المفتاح في قطاعات الإسكان "
+"والتجزئة والصحة والضيافة، بفرقنا الخاصة في الكهروميكانيكا والهندسة الرقمية."
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.contact
+msgid "We explain how we work"
+msgstr "نشرح طريقة عملنا"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.contact
+msgid "We have your request"
+msgstr "وصلنا طلبك"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+msgid "We see reality, to build the future"
+msgstr "نبصر الواقع لنبني المستقبل"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.contact
+msgid "We visit and assess"
+msgstr "نزور الموقع ونقيّمه"
+
+#. module: absar_website_crm
+#: model:ir.model,name:absar_website_crm.model_website
+msgid "Website"
+msgstr "الموقع الإلكتروني"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.contact
+msgid "What happens after you send it"
+msgstr "ماذا يحدث بعد الإرسال"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.company
+msgid "What we do every day"
+msgstr "رسالتنا"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.company
+msgid "Where we are going"
+msgstr "رؤيتنا"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.home
+#: model_terms:ir.ui.view,arch_db:absar_website.projects
+msgid "Work"
+msgstr "الأعمال"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.services
+msgid "Work follows the specifications and the Saudi Building Code."
+msgstr "ينفذ العمل وفق المواصفات وكود البناء السعودي."
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.contact
+msgid "You are free to decline."
+msgstr "ولك حرية الرفض."
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.contact
+msgid "You decide"
+msgstr "القرار لك"
+
+#. module: absar_website
+#: model_terms:ir.ui.view,arch_db:absar_website.contact
+msgid "You get a realistic price"
+msgstr "تحصل على سعر واقعي"
