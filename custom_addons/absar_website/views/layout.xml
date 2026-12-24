@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<template id="header" name="ABSAR header"><div class="absar absar-head" t-ignore="true"><header class="ab-nav"><a class="ab-logo" href="/"><img class="on-light" src="/absar_website/static/src/img/logo.png" width="275" height="260" alt="ABSAR Alomran, home" loading="eager"/><img class="on-dark" src="/absar_website/static/src/img/logo-light.png" width="354" height="300" alt="" loading="eager"/></a>
+<nav id="absar-nav" aria-label="Main"><a href="/projects" t-att-data-here="'1' if request.httprequest.path.endswith('/projects') else None">Projects</a><a href="/services" t-att-data-here="'1' if request.httprequest.path.endswith('/services') else None">Services</a><a href="/company" t-att-data-here="'1' if request.httprequest.path.endswith('/company') else None">Company</a><a href="/jobs" t-if="'hr.job' in request.env and 'website_published' in request.env['hr.job']._fields">Jobs</a></nav>
+<t t-foreach="website.language_ids" t-as="lg"><a t-if="lg.code != lang and len(website.language_ids) &gt; 1" t-att-href="url_localized(lang_code=lg.code, prefetch_langs=True, force_default_lang=True)" t-att-lang="lg.iso_code" t-att-data-url_code="lg.url_code" class="lang js_change_lang"><t t-if="lg.code.startswith('ar')" t-translation="off">العربية</t><t t-elif="lg.code.startswith('en')" t-translation="off">English</t><t t-else="" t-out="lg.name.split('/').pop().strip()"/></a></t><a class="ab-btn gold" href="/contact">Book a site visit</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="absar-nav">Menu</button></header></div></template>
+<template id="footer" name="ABSAR footer"><div class="absar absar-foot" t-ignore="true"><footer class="ink wrap" data-tone="dark"><img src="/absar_website/static/src/img/logo-light.png" width="354" height="300" alt="ABSAR Alomran Company" loading="eager"/><nav aria-label="Footer"><a href="/projects">Projects</a><a href="/services">Services</a><a href="/company">Company</a><a href="/jobs" t-if="'hr.job' in request.env and 'website_published' in request.env['hr.job']._fields">Jobs</a><a href="/contact">Contact</a><a t-if="request.env.user._is_public()" href="/web/login" rel="nofollow">Staff sign in</a></nav><p>© <t t-out="datetime.date.today().year"/> <span class="t">ABSAR Alomran Company</span></p></footer></div></template>
+<!-- Applied to every page of a website that has the ABSAR design switched on, Jobs and login included. -->
+<template id="layout" name="ABSAR design" inherit_id="website.layout" priority="90">
+<xpath expr="//head/link[last()]" position="after">
+<t t-if="website.absar_design">
+<link rel="preload" as="font" type="font/woff2" crossorigin="" t-attf-href="/absar_website/static/src/fonts/{{'cairo-arabic-800' if lang.startswith('ar') else 'poppins-latin-700'}}.woff2"/>
+<link rel="stylesheet" type="text/css" href="/absar_website/static/src/css/absar.css?v=18.0.1.0.1"/>
+<!-- visitors only: never on the way into the back office -->
+<style t-if="request.env.user._is_public() and '/web/' not in request.httprequest.path">@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+</t>
+</xpath>
+<xpath expr="//div[@id='wrapwrap']" position="before">
+<t t-if="website.absar_design"><t t-set="no_header" t-value="True"/><t t-set="no_footer" t-value="True"/></t>
+</xpath>
+<xpath expr="//div[@id='wrapwrap']/main" position="before"><t t-if="website.absar_design" t-call="absar_website.header"/></xpath>
+<xpath expr="//div[@id='wrapwrap']/main" position="after"><t t-if="website.absar_design" t-call="absar_website.footer"/></xpath>
+</template>
+</odoo>

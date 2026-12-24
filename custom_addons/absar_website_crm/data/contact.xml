@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Runs at every install and update, after the pages of absar_website are (re)loaded. -->
+    <function model="website" name="_absar_contact_form">
+        <value>crm.lead</value>
+    </function>
+</odoo>
