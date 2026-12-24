@@ -2,9 +2,13 @@
 // ABSAR Alomran website. One boot() for every page; it returns a stop() that puts the page
 // back exactly as Odoo rendered it, so the website editor never saves anything this file changed.
 import publicWidget from "@web/legacy/js/public/public_widget";
+import { session } from "@web/session";
+
+// Odoo guesses the phone code from the visitor's location. The company works in Saudi Arabia, so it is always +966.
+if (document.querySelector(".absar-head")) session.geoip_phone_code = 966;
 
 const LIB = "/absar_website/static/film3d/";
-const VERSION = "?v=18.0.1.0.2";
+const VERSION = "?v=18.0.1.0.4";
 
 export function boot(page) {
 const root=document.documentElement, $$=(s,p=page)=>[...p.querySelectorAll(s)], one=(s,p=page)=>p.querySelector(s);
@@ -38,7 +42,8 @@ const blind=li=>{const im=li.querySelector('img');if(!im||calm)return;li.querySe
   im.classList.add('hidepic');im.parentNode.append(b);setTimeout(()=>{im.classList.remove('hidepic');b.remove()},760+N*45+40)};im.complete&&im.naturalWidth?run():im.addEventListener('load',run,{once:true})};
 
 if(film){
-root.classList.add('absar-live');
+const glOK=window.absarGL!==undefined?window.absarGL:(()=>{try{return !!document.createElement('canvas').getContext('webgl2')}catch{return false}})();
+let flat=!glOK;root.classList.toggle('absar-live',!flat);
 const END=6.35, reals=$$('.real',film), bar=one('.track i',film), chs=$$('.ch',film), stops=$$('.stops button',film);
 canvas=one('.scene',film);
 const span=()=>film.offsetHeight-innerHeight, goal=()=>clamp((scrollY-topOf(film))/span(),0,1)*END;
@@ -50,15 +55,17 @@ const words2=q=>{
   for(const c of chs){const a=+c.dataset.from,b=+c.dataset.to,o=clamp(Math.min((q-a)/.12,(b-q)/.12),0,1);c.style.opacity=o;c.style.visibility=o>.01?'visible':'hidden';c.style.transform=calm?'':`translateY(${(q<(a+b)/2?1:-1)*(1-o)*26}px)`}
   const r=clamp((q-5.42)/.42,0,1);const m=r>=1?'none':'';for(const x of reals){x.style.opacity=r>0?1:0;x.style.setProperty('--o',r);x.style.maskImage=m;x.style.webkitMaskImage=m}
   bar.style.transform=`scaleX(${clamp(q/6.2,0,1)})`;let n=0;[.5,1.45,2.4,3.3,4.75].forEach(x=>{if(q>=x)n++});stops.forEach((s,i)=>{s.classList.toggle('now',i===n);s.setAttribute('aria-current',i===n?'step':'false')})};
-const frame=t=>{if(!alive)return;requestAnimationFrame(frame);
+const frame=t=>{if(!alive||flat)return;requestAnimationFrame(frame);
   const dt=Math.min(.1,(t-lastT)/1000);lastT=t;let g=goal();if(calm)g=REST.reduce((a,b)=>Math.abs(b-g)<Math.abs(a-g)?b:a);
   p=calm?g:Math.abs(g-p)<.0005?g:p+(g-p)*(1-Math.exp(-dt*6));
   const seen=film.getBoundingClientRect().bottom>0;if(!seen)return;words2(p);
   if(engine&&p<5.9&&!document.hidden){if(!born)born=t;engine.set(p,calm?0:t/1000,root.dir==='rtl',calm?1:clamp((t-born)/3600,0,1),true);
     if(dt<.1&&++frames>20&&frames<900){slow=slow*.94+dt*.06;if(slow>.034&&frames%60===0){engine.lower();}}}};
 
-words2(p);requestAnimationFrame(frame);
-onEngine=()=>{if(engine)film.classList.add('ready');else{root.classList.remove('absar-live');layout()}};load3d();
+// no 3D on this device: the same chapters as a plain page, photograph first
+const flatten=()=>{flat=true;root.classList.remove('absar-live');for(const e of [...chs,...reals,bar])e.removeAttribute('style');layout()};
+if(!flat){words2(p);requestAnimationFrame(frame)}
+onEngine=()=>{if(engine)film.classList.add('ready');else flatten()};if(!flat)load3d();
 
 const inside=one('.inside'), reel=one('.reel'), work=one('.work'), rows=$$('.list li',work), say=one('.say');
 const pick=i=>rows.forEach((r,k)=>{if(r.classList.contains('on')===(k===i))return;r.classList.toggle('on',k===i);r.querySelector('button').setAttribute('aria-expanded',k===i);if(k===i)blind(r)});
@@ -73,8 +80,8 @@ roll=()=>{
     for(const e of pics){const c=e.offsetLeft+e.offsetWidth/2+x+(s>0?reel.offsetLeft:0),d=clamp((c-innerWidth/2)/innerWidth,-1.3,1.3),far=Math.max(0,Math.abs(d)-.12);e.style.transform=`translateZ(${far*far*330}px) rotateY(${-Math.sign(d)*far*46}deg)`}}}
   if(work.classList.contains('steps')){const r=work.getBoundingClientRect(),q=-r.top/(r.height-innerHeight);if(q>-.2&&q<1.2)pick(clamp(Math.floor(q*rows.length*.92+.04),0,rows.length-1))}
   if(!calm){const r=say.getBoundingClientRect(),q=clamp((innerHeight*.88-r.top)/(r.height+innerHeight*.3),0,1),w=[...say.children];w.forEach((e,i)=>e.classList.toggle('y',i<q*w.length))}
-  const past=topOf(film)+span();head(past,innerHeight*.25,false)};
-layout=()=>{const tall=innerHeight>=700, on=wide.matches&&!calm&&tall;inside.classList.toggle('slide',on);work.classList.toggle('steps',on);
+  const past=topOf(film)+span();head(past,innerHeight*.25,flat)};
+layout=()=>{const tall=innerHeight>=700, on=wide.matches&&!calm&&tall;inside.classList.toggle('slide',on);work.classList.toggle('steps',on||!wide.matches&&!calm&&innerHeight>=500);
   inside.style.height='';reel.style.transform='';for(const e of pics)e.style.transform='';if(on){shift=Math.max(0,reel.scrollWidth-innerWidth);inside.style.height=innerHeight+shift+'px'}roll()};
 rows.forEach((li,i)=>li.querySelector('button').addEventListener('click',()=>{
   if(work.classList.contains('steps'))scrollTo({top:topOf(work)+(i+.35)/rows.length/.92*(work.offsetHeight-innerHeight),behavior:'smooth'});
@@ -84,10 +91,11 @@ const ring=one('.ring'), under=one('.under');
 if(!calm){const ul=ring.querySelector('ul'),M=ul.children.length;for(const e of [...ul.children]){const k=e.cloneNode(true);k.setAttribute('aria-hidden','true');ul.append(k)}
   const li=[...ul.children],N=li.length,step=360/N,hold=document.querySelector('[data-hold]'),front2=under.querySelector('.front');
   ring.classList.add('spin');under.classList.add('spin');let ang=0,to=null,R=0,drag=null,over=false,front=-1,seen=false,last=0;
-  const size=()=>{const w=innerWidth<700?230:Math.min(340,innerWidth*.235);ring.style.setProperty('--w',w+'px');ring.style.setProperty('--ht',w*.78+'px');R=(w+(innerWidth<700?16:34))/2/Math.tan(Math.PI/N);li.forEach((e,i)=>e.style.transform=`rotateY(${-i*step}deg) translateZ(${-R}px)`);front=-1};
-  const say2=()=>{const i=((Math.round(ang/step)%N)+N)%N,ar=root.dir==='rtl';const k=i+(ar?.5:0);li.forEach((e,j)=>{const a=((j*step-ang)%360+540)%360-180;e.style.visibility=Math.abs(a)>62?'hidden':'visible'});if(k===front)return;front=k;li.forEach((e,j)=>e.classList.toggle('at',j===i));front2.innerHTML=li[i].querySelector('.cap').innerHTML};
-  size();addEventListener('resize',size,{signal});const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting});io.observe(ring);ends.push(()=>io.disconnect());
-  const spin=t=>{if(!alive)return;requestAnimationFrame(spin);const dt=Math.min(.05,(t-last)/1000);last=t;if(!seen)return;if(to!==null){ang+=(to-ang)*(1-Math.exp(-dt*7));if(Math.abs(to-ang)<.05){ang=to;to=null}}else if(!drag&&!over&&!hold.classList.contains('on-hold'))ang+=dt*5;ul.style.transform=`translateZ(${R}px) rotateY(${ang}deg)`;say2()};requestAnimationFrame(spin);
+  const size=()=>{const w=innerWidth<700?230:Math.min(340,innerWidth*.235);ring.style.setProperty('--w',w+'px');ring.style.setProperty('--ht',w*.78+'px');R=(w+(innerWidth<700?16:34))/2/Math.tan(Math.PI/N);front=-1};
+  // Every panel is placed by itself (no nested 3D scene), so Safari draws the ring exactly like Chrome.
+  const say2=()=>{const i=((Math.round(ang/step)%N)+N)%N,ar=root.dir==='rtl';const k=i+(ar?.5:0),P=1400;li.forEach((e,j)=>{const a=((j*step-ang)%360+540)%360-180,show=Math.abs(a)<=62;e.style.visibility=show?'visible':'hidden';if(show){const q=a*Math.PI/180,s=P/(P-R*(1-Math.cos(q)));e.style.transform=`translateX(${(R*Math.sin(q)*s).toFixed(2)}px) scale(${s.toFixed(4)}) perspective(${P}px) rotateY(${(-a).toFixed(3)}deg)`}});if(k===front)return;front=k;li.forEach((e,j)=>e.classList.toggle('at',j===i));front2.innerHTML=li[i].querySelector('.cap').innerHTML};
+  size();say2();addEventListener('resize',size,{signal});const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting});io.observe(ring);ends.push(()=>io.disconnect());
+  const spin=t=>{if(!alive)return;requestAnimationFrame(spin);const dt=Math.min(.05,(t-last)/1000);last=t;if(!seen)return;if(to!==null){ang+=(to-ang)*(1-Math.exp(-dt*7));if(Math.abs(to-ang)<.05){ang=to;to=null}}else if(!drag&&!over&&!hold.classList.contains('on-hold'))ang+=dt*5;say2()};requestAnimationFrame(spin);
   hold.classList.remove('on-hold');hold.addEventListener('click',()=>hold.classList.toggle('on-hold'));
   for(const b of $$('[data-turn]'))b.addEventListener('click',()=>{hold.classList.add('on-hold');to=(Math.round((to??ang)/step)+ +b.dataset.turn)*step});
   ring.addEventListener('pointerenter',e=>{over=e.pointerType==='mouse'});ring.addEventListener('pointerleave',()=>over=false);
@@ -158,13 +166,13 @@ form.addEventListener('focusout',e=>{if(e.target.classList.contains('bad'))check
 ends.push(()=>{for(const f of fields){f.classList.remove('bad');f.removeAttribute('aria-invalid');f.removeAttribute('aria-describedby');const p=document.getElementById(f.id+'-err');p.textContent='';p.hidden=true}const t=one('[data-title]',form);if(t)t.value=t.dataset.title});
 }
 
-layout();addEventListener('scroll',()=>roll(),{passive:true,signal});addEventListener('resize',()=>layout(),{signal});addEventListener('load',()=>layout(),{signal});
+root.classList.remove('absar-wait');layout();addEventListener('scroll',()=>roll(),{passive:true,signal});addEventListener('resize',()=>layout(),{signal});addEventListener('load',()=>layout(),{signal});
 const settle=setTimeout(()=>alive&&layout(),600);document.fonts?.ready.then(()=>alive&&layout());
 
 return function stop(){
   if(!alive)return;alive=false;ctl.abort();clearTimeout(settle);for(const f of ends)f();
   for(const [now,was] of pristine){for(const im of $$('img[data-lazy-loading-initial-min-height]',was)){im.style.minHeight=im.dataset.lazyLoadingInitialMinHeight;delete im.dataset.lazyLoadingInitialMinHeight;if(!im.getAttribute('style'))im.removeAttribute('style')}now.replaceWith(was)}
-  root.classList.remove('absar-js','absar-live');nav0.classList.remove('ab-dark','ab-small','solid','away');toggle(false);
+  root.classList.remove('absar-js','absar-live','absar-wait');nav0.classList.remove('ab-dark','ab-small','solid','away');toggle(false);
 };
 }
 

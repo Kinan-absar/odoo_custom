@@ -173,7 +173,7 @@
 .absar .shot.plain .facts{flex-direction:column;flex-wrap:nowrap}
 .absar .shot.plain dt{color:var(--color-ink)}
 .absar .shot.plain dd{font-size:clamp(1.8rem,3.3vw,2.9rem);font-weight:700;line-height:1.15}
-.absar .work.steps{padding-block:0;height:calc(100vh + 6*46vh)}
+.absar .work.steps{padding-block:0;min-height:calc(100vh + 6*46vh)}
 .absar .steps .pin{position:sticky;inset-block-start:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block-start:56px}
 }
 
@@ -191,10 +191,10 @@
 .absar .under:not(.spin){display:none}
 .absar .front{min-height:3.4em;font-size:var(--text-lead)}
 .absar .front strong{display:block;font-size:var(--text-h3);font-weight:600}
-.absar .ring.spin{perspective:1400px;height:470px;cursor:grab;touch-action:pan-y;user-select:none}
+.absar .ring.spin{height:470px;cursor:grab;touch-action:pan-y;user-select:none}
 .absar .ring.spin:active{cursor:grabbing}
-.absar .spin ul{position:relative;display:block;height:100%;margin:0;padding:0;transform-style:preserve-3d}
-.absar .spin li{position:absolute;inset-block-start:96px;inset-inline-start:0;left:50%;right:auto;width:var(--w);margin-left:calc(var(--w)/-2);height:var(--ht);transform-style:preserve-3d}
+.absar .spin ul{position:relative;display:block;height:100%;margin:0;padding:0}
+.absar .spin li{position:absolute;inset-block-start:96px;inset-inline-start:0;left:50%;right:auto;width:var(--w);margin-left:calc(var(--w)/-2);height:var(--ht)}
 .absar .spin .face{height:100%;border-block-end:6px solid var(--color-rule);transition:border-color 320ms var(--ease-out)}
 .absar .spin .at .face{border-block-end-color:var(--color-sand)}
 .absar .on-hold .hold,.absar [data-hold]:not(.on-hold) .go{display:none}
@@ -429,6 +429,31 @@
 .absar *,.absar *::before,.absar *::after{animation:none!important;transition:none!important}
 }
 
+/* phones: the project list is pinned too, and scrolling turns the pages */
+@media(max-width:900px){
+.absar .work.steps{--row:37px;padding-block:0;min-height:calc(100vh + 6*40vh)}
+.absar .steps .pin{position:sticky;inset-block-start:0;height:100vh;height:100svh;display:flex;flex-direction:column;padding-block:78px var(--space-sm)}
+.absar .steps h2{font-size:1.2rem;margin-block-end:var(--space-sm)}
+.absar .steps .list{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end}
+.absar .steps .list button,[dir=rtl] .absar .steps .list button{height:var(--row);padding:0;font-size:1.4rem;line-height:var(--row)}
+.absar .steps .shot{position:absolute;inset:0 0 calc(6*var(--row) + var(--space-sm));padding:0;margin:0;gap:var(--space-sm);flex-direction:column;align-items:stretch}
+.absar .steps .shot img,.absar .steps .shot.tall img,.absar .steps .shot.wide img{flex:1;min-height:0;width:100%;height:0;aspect-ratio:auto;object-fit:cover}
+.absar .steps .shot.tall img{object-position:50% 78%}
+.absar .steps .shot:not(.plain) dd{white-space:nowrap;font-size:.92rem}
+.absar .steps .shot .facts{flex-flow:row nowrap;gap:var(--space-lg)}
+.absar .steps .shot:not(.plain) .facts>div:not(:first-child,:last-child){display:none}
+.absar .steps .shot.plain{padding:var(--space-lg);justify-content:flex-end}
+.absar .steps .shot.plain .facts{flex-direction:column;gap:var(--space-sm)}
+.absar .steps .shot.plain dd{font-size:1.35rem;line-height:1.2}
+.absar .steps .more{margin-block-start:var(--space-xs)}
+}
+@media(max-width:900px) and (max-height:620px){
+.absar .work.steps{--row:31px}
+.absar .steps .pin{padding-block-start:64px}
+.absar .steps .shot:not(.plain) dt{display:none}
+.absar .steps .list button,[dir=rtl] .absar .steps .list button{font-size:1.2rem}
+}
+
 
 /* ---- Odoo ---- */
 #wrapwrap:has(> .absar){overflow-x:clip}
@@ -442,6 +467,8 @@
 /* while the website editor is open nothing moves and every text can be reached */
 html:not(.absar-js) .absar .ab-nav{position:absolute}html:not(.absar-js) .absar .ab-nav::before{opacity:1}
 html:not(.absar-js) .absar .film .ch{padding-block:var(--space-xl)}html:not(.absar-js) .absar .film .shade{display:none}
+/* the moment before the page script arrives */
+.absar-wait .absar .film .ch~.ch{visibility:hidden}.absar-wait.absar-live .absar .film .real{opacity:0}.absar-wait.absar-live .absar .film .ch:has(h1){visibility:visible;opacity:1}.absar-wait:not(.absar-live) .absar .ab-nav::before{opacity:1}
 /* pages drawn by Odoo itself (Jobs, sign in, thank you) keep Odoo's layout and take the brand's type and colours */
 #wrapwrap:has(> .absar-head) > main:not(:has(> .absar)){padding-block-start:92px;font-family:var(--font-main);color:var(--color-ink)}
 #wrapwrap:has(> .absar-head):has(> main:not(:has(> .absar))) .ab-nav::before{opacity:1}

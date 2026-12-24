@@ -1,7 +1,7 @@
 {
     "name": "ABSAR Alomran Website: CRM",
     "summary": "Sends requests from the ABSAR contact page to CRM",
-    "version": "18.0.1.0.2",
+    "version": "18.0.1.0.4",
     "category": "Website/Website",
     "author": "ABSAR Alomran Company",
     "license": "LGPL-3",
