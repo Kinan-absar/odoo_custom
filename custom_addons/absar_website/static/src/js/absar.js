@@ -3,8 +3,8 @@
 // back exactly as Odoo rendered it, so the website editor never saves anything this file changed.
 import publicWidget from "@web/legacy/js/public/public_widget";
 
-const LIB = "/absar_website/static/lib/";
-const VERSION = "?v=18.0.1.0.1";
+const LIB = "/absar_website/static/film3d/";
+const VERSION = "?v=18.0.1.0.2";
 
 export function boot(page) {
 const root=document.documentElement, $$=(s,p=page)=>[...p.querySelectorAll(s)], one=(s,p=page)=>p.querySelector(s);
@@ -29,7 +29,7 @@ let roll=()=>head(8,60,!wrap||!!form), layout=()=>roll();
 
 // ---- the 3D model, fetched only by the pages that show it
 let engine=null, canvas=null, asked=false, onEngine=()=>{};
-const load3d=()=>{if(asked)return;asked=true;import(LIB+'film.js'+VERSION).then(m=>{if(!alive)return;engine=m.startFilm(m.THREE,canvas,{small:!wide.matches});addEventListener('resize',()=>engine.resize(),{signal});onEngine()}).catch(()=>{if(alive)onEngine()})};
+const load3d=()=>{if(asked)return;asked=true;import(LIB+'film.js'+VERSION).then(m=>{if(!alive)return;engine=m.startFilm(m.THREE,canvas,{small:!wide.matches});addEventListener('resize',()=>engine.resize(),{signal});onEngine()}).catch(e=>{console.warn('ABSAR: the 3D model could not start, photos are shown instead.',e);if(alive)onEngine()})};
 ends.push(()=>{try{engine?.renderer.dispose();engine?.renderer.forceContextLoss()}catch{/* already gone */}});
 
 // Venetian blind: the new photograph turns in, slat by slat, like the towers in the logo

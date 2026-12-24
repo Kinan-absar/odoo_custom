@@ -331,7 +331,7 @@
 .absar .why h3,.absar .next h3{font-size:clamp(1.3rem,2vw,1.8rem);margin-block-end:var(--space-xs)}
 
 /* company */
-.absar .co > .wide img{width:100%;height:clamp(320px,56vw,760px);object-fit:cover;object-position:50% 40%}
+.absar .co>.wide img{width:100%;height:clamp(320px,56vw,760px);object-fit:cover;object-position:50% 40%}
 .absar .aim{padding-block:var(--space-3xl);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2xl)}
 .absar .aim h2{font-size:clamp(1.6rem,2.6vw,2.4rem);margin-block-end:var(--space-md)}
 .absar .ab-org{background:var(--color-stone);padding-block:var(--space-3xl)}

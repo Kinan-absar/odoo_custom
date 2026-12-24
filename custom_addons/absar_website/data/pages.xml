@@ -2,7 +2,7 @@
 <odoo>
 
 <template id="home" name="Home"><t t-call="website.layout">
-<t t-set="head"><link rel="modulepreload" href="/absar_website/static/lib/film.js?v=18.0.1.0.1"/><link rel="modulepreload" href="/absar_website/static/lib/three.module.min.js"/></t>
+<t t-set="head"><link rel="modulepreload" href="/absar_website/static/film3d/film.js?v=18.0.1.0.2"/><link rel="modulepreload" href="/absar_website/static/film3d/three.module.min.js"/></t>
 <div id="wrap" class="oe_structure absar view">
 <section class="film day" id="film" data-tone="light"><div class="stage"><canvas aria-hidden="true" class="scene"/><img class="real" src="/absar_website/static/src/img/tk-aerial.jpg" width="1280" height="720" alt="Aerial view of the finished Taakad building in Riyadh" loading="eager"/><div class="shade"/>
 <div class="ch" data-from="-1" data-to=".42"><h1>We see reality, to build the future</h1><p class="ab-lead">This is Taakad in Riyadh. Scroll to take it apart and build it again.</p>

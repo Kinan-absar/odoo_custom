@@ -31,4 +31,6 @@ Website > Configuration > Settings > **ABSAR design**: switch it off and save. T
 - The menu and the footer are not editable on the page. They are in `views/layout.xml`.
 - A page you edited in Odoo keeps your version when the module is updated later.
 
+The 3D files are in `static/film3d`. If the 3D does not show, check that this folder reached GitHub.
+
 Three.js r170 (MIT licence) is included. Poppins and Cairo are used under the SIL Open Font License.
